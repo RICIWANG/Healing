@@ -4,6 +4,7 @@
  * A minimalist healing portal powered by Gemini 2.0 Flash and Pollinations.ai.
  */
 import { buildPromptSeeds, OUTPUT_FIELD_HINTS } from './promptConfig.js';
+import { builtinLibrary } from './builtinLibrary.js';
 
 // --- ⚙️ Configuration ---
 const DEFAULT_API_KEY = "AIzaSyA5qOyQbMAouDl_UZmu0S_ZGAfueg8ypl8";
@@ -68,130 +69,6 @@ async function parseAIResponse(provider, response) {
         return result.choices[0].message.content;
     }
 }
-
-// --- 📚 Built-in Content Library ---
-const builtinLibrary = {
-    tired: [
-        {
-            poem: "行到水穷处，坐看云起时。——王维",
-            philosophy: "休息不是浪费时间，而是为了让灵魂赶上身体。——瓦尔泽",
-            healingMessage: "现在的你，值得一次彻底的放空。把世界关在门外一会儿吧。",
-            imagePrompt: "ink wash painting, ancient chinese scholar resting by a quiet stream, misty mountains, minimalism, zen atmosphere"
-        },
-        {
-            poem: "采菊东篱下，悠然见南山。——陶渊明",
-            philosophy: "在深冬，我终于学到了，在我身上有一个不可战胜的夏天。——加缪",
-            healingMessage: "别赶路，去感受路。累了就停下，这本身就是一种前进。",
-            imagePrompt: "watercolor painting, soft colors, a small cottage in a mountain valley, sunset, peace and tranquility"
-        },
-        {
-            poem: "细雨湿衣看不见，闲花落地听无声。——刘长卿",
-            philosophy: "慢下来，生活就会更有意义。——斯多葛",
-            healingMessage: "即使什么都不做，这一天也是有价值的。给自己一个拥抱。",
-            imagePrompt: "chinese landscape, subtle rain, cherry blossoms falling on a quiet pond, elegant and minimalist"
-        }
-    ],
-    lonely: [
-        {
-            poem: "花间一壶酒，独酌无相亲。举杯邀明月，对影成三人。——李白",
-            philosophy: "孤独是忧愁的伴侣，也是精神活动的温床。——叔本华",
-            healingMessage: "孤独是生命中必经的留白，你可以借此听清内心的声音。",
-            imagePrompt: "minimalist ink painting, a single boat on a vast misty lake, moonlight, solitary but peaceful"
-        },
-        {
-            poem: "谁见幽人独往来，缥缈孤鸿影。——苏轼",
-            philosophy: "一个人必须学会孤独，才能真正理解自由。——萨特",
-            healingMessage: "你并不孤单，月亮和你在一起，我也在这里。",
-            imagePrompt: "traditional chinese painting, a lone pine tree on a cliff, soft clouds, majestic silence"
-        },
-        {
-            poem: "驿外断桥边，寂寞开无主。——陆游",
-            philosophy: "孤独是从外部寻求承认的终结。——奥修",
-            healingMessage: "即使在无人察觉的地方，你的生命也在静静绽放，那是属于你的美。",
-            imagePrompt: "simple sketch, a single plum blossom in the snow, clean composition, eastern aesthetics"
-        }
-    ],
-    nostalgic: [
-        {
-            poem: "春风又绿江南岸，明月何时照我还。——王安石",
-            philosophy: "回忆是唯一能把我们带回过去而不改变它的方式。——佚名",
-            healingMessage: "往事如烟，虽不可留，但那些温暖过的瞬间，永远是你的力量。",
-            imagePrompt: "warm watercolor, a traditional courtyard in autumn, fallen leaves, nostalgic light"
-        },
-        {
-            poem: "去年今日此门中，人面桃花相映红。——崔护",
-            philosophy: "我们不是在回忆过去，而是在构建现在的自己。——普鲁斯特",
-            healingMessage: "想念就想念吧，那是心在打扫它最珍贵的房间。",
-            imagePrompt: "ink wash painting, an old bridge over a river, willow branches, faint memory style"
-        },
-        {
-            poem: "晚来天欲雪，能饮一杯无？——白居易",
-            philosophy: "所有的出发，都是为了寻找归宿。——诺瓦利斯",
-            healingMessage: "温一壶老时光，敬那个一路走来的自己。",
-            imagePrompt: "cozy interior, traditional chinese tea set, warm candle light, snowy night outside window"
-        }
-    ],
-    anxious: [
-        {
-            poem: "莫听穿林打叶声，何妨吟啸且徐行。——苏轼",
-            philosophy: "痛苦是不可避免的，但受苦是可选的。——佛陀",
-            healingMessage: "所有的风浪最终都会平息。你现在的担心，时间会慢慢替你解开。",
-            imagePrompt: "abstract ink wash, wind blowing through bamboo forest, fluid movement, calming grey tones"
-        },
-        {
-            poem: "回首向来萧瑟处，归去，也无风雨也无晴。——苏轼",
-            philosophy: "不要为明天忧虑，因为明天自有明天的忧虑。——马太福音",
-            healingMessage: "试着只关注当下的这一次呼吸。这一刻，你是安全的。",
-            imagePrompt: "peaceful landscape, a white crane standing in a calm marsh, light fog, serene"
-        },
-        {
-            poem: "长风破浪会有时，直挂云帆济沧海。——李白",
-            philosophy: "焦虑是自由的眩晕。——克尔凯郭尔",
-            healingMessage: "那些看起来过不去的坎，回头看时都只是风景。",
-            imagePrompt: "ink painting, vast ocean with subtle waves, distant mountains, a small boat sailing forward"
-        }
-    ],
-    lost: [
-        {
-            poem: "山重水复疑无路，柳暗花明又一村。——陆游",
-            philosophy: "迷茫是觉醒的前奏。——黑格尔",
-            healingMessage: "暂时的迷失并不是失败，它是在为你筛选真正想要的终点。",
-            imagePrompt: "mysterious mountain path, golden light breaking through the mist, guiding stars in day time"
-        },
-        {
-            poem: "欲穷千里目，更上一层楼。——王之涣",
-            philosophy: "一个人如果不知道他要驶向哪个码头，任何风都不会是顺风。——塞内卡",
-            healingMessage: "如果还没看到路，就先照顾好当下的脚步。",
-            imagePrompt: "climbing a mountain shrouded in clouds, minimalist lines, a hint of temple roof"
-        },
-        {
-            poem: "弃我去者，昨日之日不可留。——李白",
-            philosophy: "生命的意义在于寻找意义的过程。——弗兰克尔",
-            healingMessage: "停下来看一看路边的野花吧，或许那里有你错过的答案。",
-            imagePrompt: "macro view, tiny wild flower growing between stones, soft focus background"
-        }
-    ],
-    longing: [
-        {
-            poem: "玲珑骰子安红豆，入骨相思知不知。——温庭筠",
-            philosophy: "爱是渴望在另一个人身上找到自己缺失的部分。——柏拉图",
-            healingMessage: "所有的思念和向往，都是因为你对生命依然怀揣着热望。",
-            imagePrompt: "romantic ink style, red maple leaves scattered on a white stone path, elegant"
-        },
-        {
-            poem: "金风玉露一相逢，便胜却人间无数。——秦观",
-            philosophy: "愿望是心中尚未成形的现实。——歌德",
-            healingMessage: "去相信那些美好的可能，它们正在向你奔跑而来。",
-            imagePrompt: "surreal chinese painting, two birds flying towards a giant bright moon, soft pink clouds"
-        },
-        {
-            poem: "曾经沧海难为水，除却巫山不是云。——元稹",
-            philosophy: "渴望是灵魂的指南针。——尼采",
-            healingMessage: "保持这份纯粹的渴望，它是你生命中最动人的色彩。",
-            imagePrompt: "abstract watercolor, ripples in water, koi fish swimming, vibrant but soft colors"
-        }
-    ]
-};
 
 // --- 🧠 Application State ---
 let currentMood = "";
