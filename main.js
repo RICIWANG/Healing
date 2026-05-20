@@ -440,7 +440,7 @@ window.generateAIContent = async function () {
     3. 【避开烂大街】：绝对避开中小学必背诗句 and 最著名的哲理名言。
     4. 【宁缺勿假】：如果实在找不到符合要求的真实诗句，才可以原创，但必须署名"心屿"。原创是万不得已的最后手段，不是默认选项。
     5. 【意象融合】：文字和画面必须融入「${imageSeed}」的意象，情感基调为「${tone}」。
-    6. 【人物必须年轻化】：若图像描述（imagePrompt）涉及人物，必须将其描述为年轻人（例如 a young traveler, a young woman 等），表现出蓬勃向上、朝气乐观的生命力，严禁画老人（elderly, old man/woman）。
+    6. 【画面严禁出现人物】：在描述图像（imagePrompt）时，绝对不要涉及任何人物（如老人、年轻人、近景或远景人物、人影、剪影）。请完全聚焦于纯粹的自然景物、山川湖海、树木花草或静物，以营造出空灵、静谧、无人的留白疗愈感。
 
     请严格按 JSON 格式输出（不要有任何额外解释）：
     {
@@ -449,7 +449,7 @@ window.generateAIContent = async function () {
         "westernPoem": "${OUTPUT_FIELD_HINTS.westernPoem}",
         "westernPhilosophy": "${OUTPUT_FIELD_HINTS.westernPhilosophy}",
         "healingMessage": "${OUTPUT_FIELD_HINTS.healingMessage}",
-        "imagePrompt": "一个英文句子,用于AI生成图像,必须包含 ${imageSeed} 元素，意境贴合心境"
+        "imagePrompt": "一个英文句子，描述一幅无人的画卷，必须包含 ${imageSeed} 元素，意境静谧"
     }`;
 
     try {

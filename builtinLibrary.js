@@ -20,7 +20,7 @@ export const builtinLibrary = {
             westernPoem: "世界变慢了，像一片秋叶在风中安稳降落。——里尔克",
             westernPhilosophy: "在这里，除了静默，没有任何事是迫切的。——赫尔曼·黑塞",
             healingMessage: "现在的你，值得一次彻底的放空。把世界关在门外一会儿吧，这一刻只属于你的呼吸。",
-            imagePrompt: "minimalist ink wash painting, a young traveler resting by a silent stream, misty mountains, zen atmosphere"
+            imagePrompt: "minimalist ink wash painting, a silent winding stream flowing through misty mountains, zen empty landscape"
         },
         {
             poem: "采菊东篱下，悠然见南山。——陶渊明",
@@ -92,7 +92,7 @@ export const builtinLibrary = {
             westernPoem: "月光像一首无声的奏鸣曲，洒落在林间空地上。——弗里德里希·席勒",
             westernPhilosophy: "人需要有一段不慌不忙的时间，什么也不去思考。——汪曾祺",
             healingMessage: "解开束缚，松开拳头。任清风拂过脸庞，月光轻抚琴弦，在这里静静沉淀下来。",
-            imagePrompt: "chinese ink painting, a young scholar playing guqin under a pine tree, a bright full moon shining through branches"
+            imagePrompt: "chinese ink painting, a solitary guqin resting on a stone table under a pine tree, a bright full moon shining through branches"
         }
     ],
 
@@ -128,7 +128,7 @@ export const builtinLibrary = {
             westernPoem: "落叶随风飘向远方，一盏孤灯静候着夜的归人。——波德莱尔",
             westernPhilosophy: "人是在孤独中发现自己的，那是与灵魂深处自我的重逢。——卡尔·荣格",
             healingMessage: "他乡的冷雨和孤灯，虽然微弱，却把你内心的轮廓照得无比清晰。你比自己想象的更坚强。",
-            imagePrompt: "oil painting style, a young woman sitting by a window overlooking a rainy city street, cozy lamplight inside"
+            imagePrompt: "oil painting style, a cozy indoor windowsill looking out to a rainy city street at twilight, warm glowing desk lamp inside"
         },
         {
             poem: "永夜角声悲自语，中天月色好谁看。——杜甫",
@@ -364,7 +364,7 @@ export const builtinLibrary = {
             westernPoem: "只有攀登到陡峭的峰顶，你才能俯瞰那条延伸至天际的道路。——拜伦",
             westernPhilosophy: "一个人如果不知道他要驶向哪个码头，任何风都不会是顺风。——塞内卡",
             healingMessage: "如果还没看清未来的大路，就先低头照顾好当下的脚步。走好眼前的路，大路自然会出现。",
-            imagePrompt: "monochrome sketch, a young traveler climbing a rocky mountain path shrouded in mist, minimalist lines"
+            imagePrompt: "monochrome sketch, a winding mountain path disappearing into thick mist, rocky cliffs, minimalist lines"
         },
         {
             poem: "弃我去者，昨日之日不可留。——李白",
@@ -412,7 +412,7 @@ export const builtinLibrary = {
             westernPoem: "在滔天的巨浪中，一叶扁舟时隐时现，它坚守着唯一的方向。——拜伦",
             westernPhilosophy: "人们只看到成功的甜美，而忽视了在风波中迷失并重新找回方向的伟大。——费尔南多·佩索阿",
             healingMessage: "在生活的风浪里出没是常态，迷失方向也是常态。只要船还在，你总能重新扬帆起航。",
-            imagePrompt: "dramatic ink drawing, a young fisherman on a small wooden boat surrounded by swirling waves and wind"
+            imagePrompt: "dramatic ink drawing, an empty small wooden boat tossing on swirling waves under dark stormy clouds"
         },
         {
             poem: "落花人独立，微雨燕双飞。——晏几道",
