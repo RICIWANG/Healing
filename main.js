@@ -5,6 +5,7 @@
  */
 import { buildPromptSeeds, OUTPUT_FIELD_HINTS } from './promptConfig.js';
 import { builtinLibrary } from './builtinLibrary.js';
+import { ZEN_PLAYLIST } from './zenPlaylist.js';
 
 // --- ⚙️ Configuration ---
 const DEFAULT_API_KEY = "AIzaSyA5qOyQbMAouDl_UZmu0S_ZGAfueg8ypl8";
@@ -72,8 +73,9 @@ async function parseAIResponse(provider, response) {
 
 // --- 🧠 Application State ---
 let currentMood = "";
+let currentData = null; // 缓存当前显示的数据，便于实时切换风格
 let isGenerating = false;
-let visualStyle = 'image'; // 'image' or 'svg'
+let visualStyle = 'image'; // 'image', 'oil' or 'svg'
 
 // --- 🛠️ Core Functions ---
 
@@ -83,8 +85,18 @@ let visualStyle = 'image'; // 'image' or 'svg'
 window.setVisualStyle = function (style) {
     visualStyle = style;
     document.querySelectorAll('.style-btn').forEach(btn => btn.classList.remove('active'));
-    document.getElementById(`style-${style}`).classList.add('active');
-    showToast(`已切换至${style === 'image' ? '图卷' : '简笔'}风格`);
+    const targetBtn = document.getElementById(`style-${style}`);
+    if (targetBtn) targetBtn.classList.add('active');
+    
+    let styleName = '国风';
+    if (style === 'oil') styleName = '油画';
+    if (style === 'svg') styleName = '简笔';
+    showToast(`已切换至${styleName}风格`);
+
+    // 实时重新渲染已加载的内容，增强交互体验
+    if (currentData) {
+        renderContent(currentData);
+    }
 };
 
 /**
@@ -291,6 +303,7 @@ function generateMoodSVG(mood) {
  * Render content to the card and load image
  */
 function renderContent(data) {
+    currentData = data; // 保存当前数据以便实时切换风格时使用
     const card = document.getElementById('content-card');
     card.style.display = 'block';
 
@@ -343,9 +356,24 @@ function renderContent(data) {
     if (visualStyle === 'svg') {
         img.src = generateMoodSVG(currentMood);
     } else {
-        const promptText = data.imagePrompt || "chinese landscape, zen atmosphere, minimalist";
+        let promptText = data.imagePrompt || "landscape, zen atmosphere, minimalist";
+        
+        // 动态处理风格转换以确保画面契合
+        if (visualStyle === 'oil') {
+            // 将可能的国风关键词替换为西方油画艺术风格
+            promptText = promptText
+                .replace(/chinese (ink wash|painting|style|art)/gi, "impressionist oil painting")
+                .replace(/ink wash/gi, "oil painting");
+            promptText = `${promptText}, western impressionist oil painting style, thick textured brushstrokes, rich warm colors, masterpiece, fine art`;
+        } else {
+            // 确保国风下含有水墨/淡彩风格
+            if (!promptText.toLowerCase().includes('ink wash') && !promptText.toLowerCase().includes('chinese')) {
+                promptText = `${promptText}, traditional Chinese ink wash painting, minimalist light color style`;
+            }
+        }
+
         const aiUrl = `https://gen.pollinations.ai/image/${encodeURIComponent(promptText.trim())}?key=${"sk_Hdxx44pPVtHNZiCJRNosKjfnAGEiriyC"}&width=1024&height=640&nologo=true`;
-        console.log(promptText.trim());
+        console.log("Image Prompt:", promptText.trim());
 
         // 设置安全超时（12秒），如果 AI 绘图长时间没响应则强制切换到备用
         setTimeout(() => {
@@ -356,7 +384,6 @@ function renderContent(data) {
         }, 12000);
 
         img.src = aiUrl;
-
     }
 
     // 平滑滚动到内容区
@@ -563,70 +590,36 @@ window.saveContext = function () {
 let isMusicPlaying = false;
 let currentTrackIndex = 'random';
 
-const ZEN_PLAYLIST = [
-    // --- 🎵 经典音乐篇 (古典与传统) ---
-    {
-        title: "古琴 · 醉渔唱晚",
-        category: "guqin",
-        src: "https://upload.wikimedia.org/wikipedia/commons/3/3d/Guqin-Zuiyu_Changwan.ogg"
-    },
-    {
-        title: "古琴 · 阳关三叠",
-        category: "guqin",
-        src: "https://upload.wikimedia.org/wikipedia/commons/d/da/Guqin-Yangguan_Sandie.ogg"
-    },
-    {
-        title: "萨蒂 · 吉诺佩蒂第 1 号 (极简钢琴)",
-        category: "piano",
-        src: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Gymnopedie_No._1.ogg"
-    },
-    {
-        title: "德彪西 · 月光 (印象派钢琴)",
-        category: "piano",
-        src: "https://upload.wikimedia.org/wikipedia/commons/5/52/Claude_Debussy_-_Suite_bergamasque_-_3._Clair_de_lune.ogg"
-    },
-    {
-        title: "贝多芬 · 月光第一乐章 (柔美钢琴)",
-        category: "piano",
-        src: "https://upload.wikimedia.org/wikipedia/commons/c/c5/Moonlight_Sonata_by_Beethoven_1st_movement.mp3"
-    },
-    // --- 🍃 自然冥想篇 (温柔舒缓) ---
-    {
-        title: "自然 · 林间细雨",
-        category: "nature",
-        src: "https://assets.mixkit.co/active_storage/sfx/2432/2432-preview.mp3"
-    },
-    {
-        title: "冥想 · 空灵颂钵",
-        category: "meditation",
-        src: "https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"
-    },
-    {
-        title: "安抚 · 治愈系潮汐",
-        category: "ambient",
-        src: "https://assets.mixkit.co/active_storage/sfx/2513/2513-preview.mp3"
-    },
-    {
-        title: "舒缓 · 小溪流水",
-        category: "nature",
-        src: "https://upload.wikimedia.org/wikipedia/commons/b/b5/Mountain_stream.ogg"
-    },
-    {
-        title: "空灵 · 幽谷松涛",
-        category: "ambient",
-        src: "https://upload.wikimedia.org/wikipedia/commons/d/d3/Wind_in_the_trees.ogg"
-    },
-    {
-        title: "治愈 · 晨间清啼",
-        category: "nature",
-        src: "https://upload.wikimedia.org/wikipedia/commons/4/4b/Forest_birds.ogg"
-    },
-    {
-        title: "柔美 · 树下轻雨",
-        category: "nature",
-        src: "https://upload.wikimedia.org/wikipedia/commons/f/f6/Rain_in_the_woods.ogg"
+// 动态构建音频下拉选择菜单，实现列表与 UI 的解耦
+function initMusicSelect() {
+    const select = document.getElementById('select-zen-music');
+    if (!select) return;
+
+    let html = `<option value="random">🔀 随机播放 (全沉浸曲库)</option>`;
+
+    const classical = ZEN_PLAYLIST.filter(t => t.category === 'guqin' || t.category === 'piano');
+    const nature = ZEN_PLAYLIST.filter(t => t.category !== 'guqin' && t.category !== 'piano');
+
+    if (classical.length > 0) {
+        html += `<optgroup label="🎵 古典与传统">`;
+        classical.forEach(track => {
+            const idx = ZEN_PLAYLIST.indexOf(track);
+            html += `<option value="${idx}">${track.title}</option>`;
+        });
+        html += `</optgroup>`;
     }
-];
+
+    if (nature.length > 0) {
+        html += `<optgroup label="🍃 自然与冥想">`;
+        nature.forEach(track => {
+            const idx = ZEN_PLAYLIST.indexOf(track);
+            html += `<option value="${idx}">${track.title}</option>`;
+        });
+        html += `</optgroup>`;
+    }
+
+    select.innerHTML = html;
+}
 
 window.showZenTip = function () {
     const modal = document.getElementById('zen-modal');
@@ -863,4 +856,5 @@ window.testConnection = async function () {
 };
 
 // Initial state
+initMusicSelect();
 console.log("Healing Pavilion Initialized.");
