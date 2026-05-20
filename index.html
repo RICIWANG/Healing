@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>心屿·随机疗愈亭</title>
+    <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+    <div id="toast"></div>
+
+    <div class="container">
+        <button class="settings-trigger-btn" onclick="openSettingsModal()" title="设置 API Key">⚙️</button>
+        <header>
+            <h1>心屿·随机疗愈亭</h1>
+            <p class="subtitle">这里没有评判，只有一杯茶和几句诗。</p>
+        </header>
+
+        <div class="style-toggle">
+            <button class="style-btn active" id="style-image" onclick="setVisualStyle('image')">图卷</button>
+            <button class="style-btn" id="style-svg" onclick="setVisualStyle('svg')">简笔</button>
+        </div>
+
+        <div class="mood-grid">
+            <button class="mood-btn" onclick="selectMood('tired')">疲惫</button>
+            <button class="mood-btn" onclick="selectMood('lonely')">孤单</button>
+            <button class="mood-btn" onclick="selectMood('nostalgic')">怀旧</button>
+            <button class="mood-btn" onclick="selectMood('anxious')">焦虑</button>
+            <button class="mood-btn" onclick="selectMood('lost')">迷茫</button>
+            <button class="mood-btn" onclick="selectMood('longing')">渴望</button>
+            <button class="mood-btn ai-btn" id="ai-trigger" onclick="generateAIContent()">✨ AI 随机生成</button>
+        </div>
+
+        <div id="breathing-guide">让肩膀下沉，轻轻呼气...</div>
+
+        <div id="content-card">
+            <div class="content-image-wrapper">
+                <div class="loader" id="img-loader">画卷展开中...</div>
+                <img id="main-image" class="content-image" alt="Healing scene">
+            </div>
+
+            <span class="section-label">疗愈寄语</span>
+            <div class="healing-box" id="healing-text"></div>
+
+            <span class="section-label">古韵</span>
+            <div class="poem-box" id="poem-text"></div>
+
+            <span class="section-label">哲思</span>
+            <div class="philosophy-box" id="philosophy-text"></div>
+
+            <div class="action-row">
+                <button class="circle-btn" onclick="speakContent()" title="听">🔊</button>
+                <button class="circle-btn" onclick="saveContext()" title="存">📸</button>
+                <button class="circle-btn" onclick="showZenTip()" title="静">🍃</button>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <p>© 心屿·Healing Pavilion</p>
+        <div class="footer-links">
+            <a href="https://buymeacoffee.com" target="_blank">❄️ 赞助一杯茶</a>
+        </div>
+    </footer>
+
+    <!-- 禅乐阁弹窗 -->
+    <div class="modal" id="zen-modal" onclick="closeModal()">
+        <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 480px; padding: 36px 36px 28px 36px; text-align: left;">
+            <h3 style="font-weight: 400; font-size: 1.3rem; letter-spacing: 2px; margin-bottom: 8px; text-align: center;">静心听雨 · 禅乐阁</h3>
+            <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 20px; text-align: center;">
+                佩戴耳机，闭上双眼，让思绪在古琴、钢琴与自然之声中慢慢沉淀。
+            </p>
+            
+            <div style="background: rgba(0,0,0,0.03); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
+                <div style="font-size: 0.8rem; color: var(--text-sub); margin-bottom: 4px;">当前播放</div>
+                <div id="zen-current-track" style="font-size: 0.95rem; font-weight: 500; color: #333; letter-spacing: 0.5px;">未播放</div>
+            </div>
+
+            <div class="settings-form">
+                <label class="settings-label" style="display: block; margin-bottom: 6px;">选择曲目</label>
+                <select id="select-zen-music" class="settings-input" onchange="changeZenMusic()" style="width: 100%; height: 38px; border-radius: 10px; padding: 0 10px; margin-bottom: 12px;">
+                    <option value="random">🔀 随机播放 (全沉浸曲库)</option>
+                    <optgroup label="🎵 古典与传统">
+                        <option value="0">古琴 · 醉渔唱晚</option>
+                        <option value="1">古琴 · 阳关三叠</option>
+                        <option value="2">萨蒂 · 吉诺佩蒂第 1 号 (极简钢琴)</option>
+                        <option value="3">德彪西 · 月光 (印象派钢琴)</option>
+                        <option value="4">贝多芬 · 月光第一乐章 (柔美钢琴)</option>
+                    </optgroup>
+                    <optgroup label="🍃 自然与冥想 (温柔舒缓)">
+                        <option value="5">自然 · 林间细雨</option>
+                        <option value="6">冥想 · 空灵颂钵</option>
+                        <option value="7">安抚 · 治愈系潮汐</option>
+                        <option value="8">舒缓 · 小溪流水</option>
+                        <option value="9">空灵 · 幽谷松涛</option>
+                        <option value="10">治愈 · 晨间清啼</option>
+                        <option value="11">柔美 · 树下轻雨</option>
+                    </optgroup>
+                </select>
+
+                <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 16px;">
+                    <label class="settings-label" style="margin: 0;">音量调节</label>
+                    <span id="zen-volume-display" style="font-size: 0.8rem; color: var(--text-sub);">50%</span>
+                </div>
+                <input type="range" id="zen-volume-slider" min="0" max="100" value="50" oninput="adjustZenVolume()" style="width: 100%; margin-top: 8px; accent-color: #333; cursor: pointer;">
+            </div>
+
+            <div style="display: flex; gap: 8px; justify-content: center; width: 100%; margin-top: 24px;">
+                <button class="modal-btn" id="btn-toggle-zen-play" onclick="toggleZenPlay()" style="padding: 10px 32px; background: #333; color: white;">开启静心</button>
+                <button class="modal-btn btn-secondary" onclick="closeModal()" style="padding: 10px 24px;">退出</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- 秘钥设置弹窗 -->
+    <div class="modal" id="settings-modal" onclick="closeSettingsModal()">
+        <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 480px; text-align: left; padding: 36px 36px 28px 36px;">
+            <h3 style="font-weight: 400; font-size: 1.3rem; letter-spacing: 2px; margin-bottom: 8px; text-align: center;">疗愈岛 · 秘钥配置</h3>
+            <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 20px;">
+                您可以自由选择 <b>Gemini 2.0</b>、国内顶尖大模型 <b>DeepSeek</b> 或是 <b>智谱清言 GLM</b> 作为您的智能疗愈导师！
+            </p>
+            <div class="settings-form">
+                <label class="settings-label">服务商 (Provider)</label>
+                <select id="select-provider" class="settings-input" onchange="onProviderChange()" style="width: 100%; height: 38px; border-radius: 10px; padding: 0 10px; margin-bottom: 8px;">
+                    <option value="gemini">Google Gemini (官方/代理)</option>
+                    <option value="deepseek">DeepSeek (深度求索)</option>
+                    <option value="zhipu">智谱清言 (GLM)</option>
+                    <option value="custom">自定义 (OpenAI 兼容)</option>
+                </select>
+
+                <label class="settings-label">API Key (密钥)</label>
+                <input type="password" id="input-api-key" class="settings-input" placeholder="输入您的 API 密钥...">
+                
+                <label class="settings-label" style="margin-top: 8px; display: block;">API 接口地址 (Base URL)</label>
+                <input type="text" id="input-api-base" class="settings-input" placeholder="https://generativelanguage.googleapis.com">
+
+                <label class="settings-label" style="margin-top: 8px; display: block;">模型名称 (Model)</label>
+                <input type="text" id="input-api-model" class="settings-input" placeholder="例如: gemini-2.0-flash">
+            </div>
+            <div class="settings-actions" style="display: flex; gap: 8px; justify-content: flex-end; align-items: center; width: 100%;">
+                <button class="modal-btn btn-secondary" id="btn-test-connection" onclick="testConnection()" style="margin-top: 24px; padding: 10px 20px; font-size: 0.85rem;">测试连接</button>
+                <button class="modal-btn btn-secondary" onclick="closeSettingsModal()" style="margin-top: 24px; padding: 10px 20px; font-size: 0.85rem;">取消</button>
+                <button class="modal-btn" onclick="saveSettings()" style="margin-top: 24px; padding: 10px 24px; font-size: 0.85rem; background: #333; color: white;">保存配置</button>
+            </div>
+            <div id="test-result" style="font-size: 0.8rem; margin-top: 12px; display: none; line-height: 1.4; border-radius: 8px; padding: 8px 12px;"></div>
+        </div>
+    </div>
+
+    <!-- 背景音乐 (使用更稳定的 Google 资源) -->
+    <audio id="bg-music" loop></audio>
+
+    <script src="./main.js"></script>
+</body>
+</html>
