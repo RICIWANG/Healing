@@ -308,8 +308,13 @@ function renderContent(data) {
     card.style.display = 'block';
 
     document.getElementById('healing-text').innerText = data.healingMessage || "";
-    document.getElementById('poem-text').innerText = data.poem || "";
-    document.getElementById('philosophy-text').innerText = data.philosophy || "";
+    if (visualStyle === 'oil') {
+        document.getElementById('poem-text').innerText = data.westernPoem || data.poem || "";
+        document.getElementById('philosophy-text').innerText = data.westernPhilosophy || data.philosophy || "";
+    } else {
+        document.getElementById('poem-text').innerText = data.poem || "";
+        document.getElementById('philosophy-text').innerText = data.philosophy || "";
+    }
 
     const img = document.getElementById('main-image');
     const loader = document.getElementById('img-loader');
@@ -426,8 +431,12 @@ window.generateAIContent = async function () {
     const prompt = `你是一位博览群书的文学研究者与疗愈顾问。本次疗愈主题：「${theme}」，访客心境：「${randomMood}」。
 
     【核心规则——必须严格执行】：
-    1. 【诗词必须真实】：poem 字段必须是历史上真实存在的诗词原句，严禁自己编造！本次请从「${dynasty}」中寻找一句与主题相关的、不太为人知但读来动人的真实佳句。
-    2. 【哲思必须真实】：philosophy 字段必须是真实存在的语录，严禁编造！本次请从「${philSource}」中寻找一句真实的、不太常见但极具穿透力的语录。
+    1. 【中国诗词与东方哲思必须真实】：
+       - poem 字段必须是历史上真实存在的中国古诗词或现代诗原句，严禁自己编造！本次请从「${dynasty}」中寻找一句与主题相关的、不太为人知但读来动人的真实佳句。
+       - philosophy 字段必须是真实存在的东方哲学语录或文学金句，严禁编造！本次请从「${philSource}」中寻找一句真实的、不太常见但极具穿透力的语录。
+    2. 【西方诗词与西方哲思也必须真实】：
+       - westernPoem 字段必须是一句真实存在的西方经典诗歌或现代欧美诗歌的中文译文（如莎士比亚、里尔克、叶芝、雪莱、波德莱尔、兰波、内鲁达等的诗句），与心境主题契合，严禁编造！
+       - westernPhilosophy 字段必须是一句真实存在的西方哲学、文学或经典电影台词中文译文（如斯多葛学派、存在主义、加缪、萨特、尼采、黑塞、佩索阿等的语录），与心境契合，严禁编造！
     3. 【避开烂大街】：绝对避开中小学必背诗句和最著名的哲理名言。
     4. 【宁缺勿假】：如果实在找不到符合要求的真实诗句，才可以原创，但必须署名"心屿"。原创是万不得已的最后手段，不是默认选项。
     5. 【意象融合】：文字和画面必须融入「${imageSeed}」的意象，情感基调为「${tone}」。
@@ -436,8 +445,10 @@ window.generateAIContent = async function () {
     {
         "poem": "${OUTPUT_FIELD_HINTS.poem}",
         "philosophy": "${OUTPUT_FIELD_HINTS.philosophy}",
+        "westernPoem": "${OUTPUT_FIELD_HINTS.westernPoem}",
+        "westernPhilosophy": "${OUTPUT_FIELD_HINTS.westernPhilosophy}",
         "healingMessage": "${OUTPUT_FIELD_HINTS.healingMessage}",
-        "imagePrompt": "一个英文句子,用于AI生成中国古风画或西方印象派油画,极简水墨或淡彩风格,必须包含 ${imageSeed} 元素，意境贴合心境"
+        "imagePrompt": "一个英文句子,用于AI生成图像,必须包含 ${imageSeed} 元素，意境贴合心境"
     }`;
 
     try {
