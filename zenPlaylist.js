@@ -38,17 +38,17 @@ export const ZEN_PLAYLIST = [
     {
         title: "自然 · 林间细雨",
         category: "nature",
-        src: "https://assets.mixkit.co/active_storage/sfx/2432/2432-preview.mp3"
+        src: "https://upload.wikimedia.org/wikipedia/commons/f/f2/Sound_of_rain.ogg"
     },
     {
         title: "冥想 · 空灵颂钵",
         category: "meditation",
-        src: "https://assets.mixkit.co/active_storage/sfx/2568/2568-preview.mp3"
+        src: "https://upload.wikimedia.org/wikipedia/commons/4/4c/Singing_bowl.ogg"
     },
     {
         title: "安抚 · 治愈系潮汐",
         category: "ambient",
-        src: "https://assets.mixkit.co/active_storage/sfx/2513/2513-preview.mp3"
+        src: "https://upload.wikimedia.org/wikipedia/commons/e/eb/Waves.ogg"
     },
     {
         title: "舒缓 · 小溪流水",

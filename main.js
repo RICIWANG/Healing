@@ -472,17 +472,24 @@ window.closeModal = function () {
     document.getElementById('zen-modal').style.display = 'none';
 };
 
+let isAudioLoading = false;
+
 window.toggleZenPlay = function () {
     const audio = document.getElementById('bg-music');
     if (!isMusicPlaying) {
         if (!audio.src || audio.src.endsWith('undefined') || audio.src === window.location.href) {
             playRandomZenTrack();
         } else {
+            isAudioLoading = true;
+            updateZenUI();
             audio.play().then(() => {
                 isMusicPlaying = true;
+                isAudioLoading = false;
                 updateZenUI();
                 showToast(`🍃 正在播放: ${document.getElementById('zen-current-track').innerText}`);
             }).catch(err => {
+                isAudioLoading = false;
+                updateZenUI();
                 console.error("Audio playback failed:", err);
                 showToast("请重试或检查网络");
             });
@@ -490,6 +497,7 @@ window.toggleZenPlay = function () {
     } else {
         audio.pause();
         isMusicPlaying = false;
+        isAudioLoading = false;
         updateZenUI();
         showToast("🍃 静心已暂停");
     }
@@ -513,11 +521,18 @@ window.playSpecificTrack = function (index) {
     audio.src = track.src;
     document.getElementById('zen-current-track').innerText = track.title;
 
+    isAudioLoading = true;
+    updateZenUI();
+
     audio.play().then(() => {
         isMusicPlaying = true;
+        isAudioLoading = false;
         updateZenUI();
         showToast(`🍃 正在播放: ${track.title}`);
     }).catch(err => {
+        isAudioLoading = false;
+        isMusicPlaying = false;
+        updateZenUI();
         console.error("Play specific track failed:", err);
         // Provide very specific feedback on why audio failed
         if (err.name === 'NotAllowedError') {
@@ -547,12 +562,19 @@ window.adjustZenVolume = function () {
 
 window.updateZenUI = function () {
     const btn = document.getElementById('btn-toggle-zen-play');
-    if (isMusicPlaying) {
-        btn.innerText = "暂停静心";
-        btn.style.background = "#8c7a64";
+    if (isAudioLoading) {
+        btn.innerText = "加载中...";
+        btn.disabled = true;
+        btn.style.background = "#555";
     } else {
-        btn.innerText = "开启静心";
-        btn.style.background = "#333";
+        btn.disabled = false;
+        if (isMusicPlaying) {
+            btn.innerText = "暂停静心";
+            btn.style.background = "#8c7a64";
+        } else {
+            btn.innerText = "开启静心";
+            btn.style.background = "#333";
+        }
     }
 };
 
