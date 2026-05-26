@@ -3,7 +3,14 @@
  * ----------------------------
  * A minimalist healing portal powered by Gemini 2.0 Flash and Pollinations.ai.
  */
-import { buildPromptSeeds, OUTPUT_FIELD_HINTS } from './promptConfig.js';
+import {
+    buildPromptSeeds,
+    SYSTEM_PROMPT_STRICT,
+    SYSTEM_PROMPT_CREATIVE,
+    SYSTEM_PROMPT_MUSIC,
+    buildUserPrompt,
+    buildMusicUserPrompt
+} from './promptConfig.js';
 import { builtinLibrary } from './builtinLibrary.js';
 import { ZEN_PLAYLIST } from './zenPlaylist.js';
 import { generateMoodSVG } from './minimalistSvg.js';
@@ -17,43 +24,39 @@ let currentApiKey = localStorage.getItem('heal_api_key') || localStorage.getItem
 let currentApiBase = localStorage.getItem('heal_api_base') || localStorage.getItem('gemini_api_base') || DEFAULT_API_BASE;
 let currentApiModel = localStorage.getItem('heal_api_model') || (currentProvider === 'gemini' ? 'gemini-2.0-flash' : '');
 
+let activeAbortController = null;
+
 // --- 🌐 Unified API Helpers ---
-async function fetchAIResponse(provider, base, key, model, promptText, signal) {
+async function fetchAIResponse(provider, base, key, model, systemPrompt, userPrompt, signal) {
     if (provider === 'gemini') {
         const url = `${base}/v1beta/models/${model || 'gemini-2.0-flash'}:generateContent?key=${key}`;
+        const body = {
+            contents: [{ parts: [{ text: userPrompt }] }]
+        };
+        if (systemPrompt) {
+            body.systemInstruction = { parts: [{ text: systemPrompt }] };
+        }
         return await fetch(url, {
             method: 'POST',
             headers: { 'Content-Type': 'application/json' },
-            body: JSON.stringify({
-                contents: [{ parts: [{ text: promptText }] }]
-            }),
+            body: JSON.stringify(body),
             signal
         });
     } else {
-        // OpenAI Compatible (DeepSeek, Zhipu, Custom)
         const url = `${base}/chat/completions`;
         const headers = {
             'Content-Type': 'application/json',
             'Authorization': `Bearer ${key}`
         };
-        const body = {
-            model: model,
-            messages: [
-                {
-                    role: "system",
-                    content: "你是一个疗愈助手。你必须严格按照指定的 JSON 格式输出响应，不要有任何 Markdown 代码块包裹，不要有任何解释文字。"
-                },
-                {
-                    role: "user",
-                    content: promptText
-                }
-            ]
-        };
-        // Zhipu and Deepseek support JSON mode
+        const messages = [];
+        if (systemPrompt) {
+            messages.push({ role: "system", content: systemPrompt });
+        }
+        messages.push({ role: "user", content: userPrompt });
+        const body = { model, messages };
         if (provider === 'deepseek' || provider === 'zhipu') {
             body.response_format = { type: "json_object" };
         }
-
         return await fetch(url, {
             method: 'POST',
             headers,
@@ -238,15 +241,18 @@ window.selectMood = function (mood) {
 };
 
 /**
- * Call Gemini API for AI-generated healing content
+ * Call AI for healing content (strict=real quotes only, creative=AI can create)
  */
-window.generateAIContent = async function () {
+window.generateAIContent = async function (mode = 'strict') {
     if (isGenerating) return;
 
-    const btn = document.getElementById('ai-trigger');
+    const btnStrict = document.getElementById('ai-trigger');
+    const btnCreative = document.getElementById('ai-trigger-creative');
     isGenerating = true;
-    btn.disabled = true;
-    btn.innerText = "✨ AI 构思中...";
+    if (btnStrict) btnStrict.disabled = true;
+    if (btnCreative) btnCreative.disabled = true;
+    const activeBtn = mode === 'strict' ? btnStrict : btnCreative;
+    if (activeBtn) activeBtn.innerText = "✨ AI 构思中...";
 
     const moods = Object.keys(builtinLibrary);
     const randomMood = moods[Math.floor(Math.random() * moods.length)];
@@ -254,80 +260,47 @@ window.generateAIContent = async function () {
     updateBackground(randomMood);
     triggerBreathing();
 
-    // 从配置模块获取本次随机种子（如需调整素材池，请编辑 promptConfig.js）
     const { imageSeed, tone, theme, dynasty, philSource } = buildPromptSeeds();
+    const systemPrompt = mode === 'strict' ? SYSTEM_PROMPT_STRICT : SYSTEM_PROMPT_CREATIVE;
+    const userPrompt = buildUserPrompt(randomMood, theme, visualStyle, imageSeed, tone, dynasty, philSource);
 
-    const prompt = `你是一位博览群书的文学研究者与疗愈顾问。本次疗愈主题：「${theme}」，访客心境：「${randomMood}」。
-
-    【核心规则——必须严格执行】：
-    1. 【中国诗词与东方哲思必须真实】：
-       - poem 字段必须是历史上真实存在的中国古诗词或现代诗原句，严禁自己编造！本次请从「${dynasty}」中寻找一句与主题相关的、不太为人知但读来动人的真实佳句。
-       - philosophy 字段必须是真实存在的东方哲学语录或文学金句，严禁编造！本次请从「${philSource}」中寻找一句真实的、不太常见但极具穿透力的语录。
-    2. 【西方诗词与西方哲思也必须真实】：
-       - westernPoem 字段必须是一句真实存在的西方经典文学、诗歌或现代欧美文学、诗歌的中文译文（如莎士比亚、里尔克、叶芝、雪莱、波德莱尔、兰波、内鲁达等的诗句），与心境主题相契合，严禁编造！
-       - westernPhilosophy 字段必须是一句真实存在的西方哲学、积极心理学或经典电影台词的中文译文（如斯多葛学派、存在主义、加缪、萨特、尼采、黑塞、佩索阿等的语录），与心境主题相契合，严禁编造！
-    3. 【避开烂大街】：绝对避开中小学必背诗句和最著名的哲理名言。
-    4. 【宁缺勿假】：如果实在找不到符合要求的真实诗句，才可以原创，但必须署名"心屿"。原创是万不得已的最后手段，不是默认选项。
-    5. 【意象融合】：文字和画面必须融入「${imageSeed}」的意象，情感基调为「${tone}」。
-    6. 【画面严禁出现人物】：在描述图像（imagePrompt）时，绝对不要涉及任何人物（如老人、年轻人、近景或远景人物、人影、剪影）。请完全聚焦于纯粹的自然景物、山川湖海、树木花草或静物，以营造出空灵、静谧、无人的留白疗愈感。
-
-    请严格按 JSON 格式输出（不要有任何额外解释）：
-    {
-        "poem": "${OUTPUT_FIELD_HINTS.poem}",
-        "philosophy": "${OUTPUT_FIELD_HINTS.philosophy}",
-        "westernPoem": "${OUTPUT_FIELD_HINTS.westernPoem}",
-        "westernPhilosophy": "${OUTPUT_FIELD_HINTS.westernPhilosophy}",
-        "healingMessage": "${OUTPUT_FIELD_HINTS.healingMessage}",
-        "imagePrompt": "一个英文句子，描述一幅无人的画卷，必须包含 ${imageSeed} 元素，意境静谧"
-    }`;
+    if (activeAbortController) activeAbortController.abort();
+    activeAbortController = new AbortController();
 
     try {
         if (!currentApiKey || currentApiKey === "YOUR_API_KEY_HERE") {
             throw new Error("KeyNotSet");
         }
-
         const response = await fetchAIResponse(
-            currentProvider,
-            currentApiBase,
-            currentApiKey,
-            currentApiModel,
-            prompt
+            currentProvider, currentApiBase, currentApiKey, currentApiModel,
+            systemPrompt, userPrompt, activeAbortController.signal
         );
-
         if (!response.ok) throw new Error("ApiError");
 
         let text = await parseAIResponse(currentProvider, response);
-
         const extractJSON = (str) => {
-            const first = str.indexOf('{');
-            const last = str.lastIndexOf('}');
-            if (first !== -1 && last !== -1) {
-                return str.substring(first, last + 1);
-            }
-            return str;
+            const f = str.indexOf('{'), l = str.lastIndexOf('}');
+            return (f !== -1 && l !== -1) ? str.substring(f, l + 1) : str;
         };
-
         const aiData = JSON.parse(extractJSON(text));
-
         renderContent(aiData);
         showToast("AI 已为您开启专属疗愈空间");
-
     } catch (err) {
+        if (err.name === 'AbortError') { console.log('Request aborted.'); return; }
         console.error(err);
         if (err.message === "KeyNotSet") {
             showToast("请先在代码中配置 API Key。为您展示内置珍藏。");
         } else {
             showToast("AI 暂时休息，为您呈现内置珍藏。");
         }
-        // Fallback to library
         const list = builtinLibrary[randomMood];
         renderContent(list[Math.floor(Math.random() * list.length)]);
     } finally {
         setTimeout(() => {
             isGenerating = false;
-            btn.disabled = false;
-            btn.innerText = "✨ AI 随机生成";
-        }, 3000);
+            if (btnStrict) { btnStrict.disabled = false; btnStrict.innerText = "✨ AI 考据生成"; }
+            if (btnCreative) { btnCreative.disabled = false; btnCreative.innerText = "🎨 AI 灵感创作"; }
+        }, 1500);
     }
 };
 
@@ -436,7 +409,10 @@ function initMusicSelect() {
     const select = document.getElementById('select-zen-music');
     if (!select) return;
 
-    let html = `<option value="random">🔀 随机播放 (全沉浸曲库)</option>`;
+    let html = `
+        <option value="random">🔀 随机播放 (全沉浸曲库)</option>
+        <option value="ai-music">✨ AI 随心乐章 (大模型实时生成)</option>
+    `;
 
     const classical = ZEN_PLAYLIST.filter(t => t.category === 'guqin' || t.category === 'piano');
     const nature = ZEN_PLAYLIST.filter(t => t.category !== 'guqin' && t.category !== 'piano');
@@ -478,7 +454,14 @@ window.toggleZenPlay = function () {
     const audio = document.getElementById('bg-music');
     if (!isMusicPlaying) {
         if (!audio.src || audio.src.endsWith('undefined') || audio.src === window.location.href) {
-            playRandomZenTrack();
+            const select = document.getElementById('select-zen-music');
+            if (select && select.value === 'ai-music') {
+                playAIMusic();
+            } else if (select && select.value !== 'random') {
+                playSpecificTrack(parseInt(select.value));
+            } else {
+                playRandomZenTrack();
+            }
         } else {
             isAudioLoading = true;
             updateZenUI();
@@ -509,6 +492,8 @@ window.changeZenMusic = function () {
 
     if (currentTrackIndex === 'random') {
         playRandomZenTrack();
+    } else if (currentTrackIndex === 'ai-music') {
+        playAIMusic();
     } else {
         playSpecificTrack(parseInt(currentTrackIndex));
     }
@@ -551,6 +536,62 @@ window.playRandomZenTrack = function () {
     document.getElementById('select-zen-music').value = 'random';
 };
 
+/**
+ * Play AI-generated music via Pollinations audio API
+ */
+window.playAIMusic = async function () {
+    const audio = document.getElementById('bg-music');
+    document.getElementById('zen-current-track').innerText = "✨ AI 正在谱曲中...";
+    isAudioLoading = true;
+    updateZenUI();
+    showToast("🎵 正在召唤大模型创作疗愈乐章...");
+
+    if (activeAbortController) activeAbortController.abort();
+    activeAbortController = new AbortController();
+
+    try {
+        if (!currentApiKey || currentApiKey === "YOUR_API_KEY_HERE") {
+            throw new Error("KeyNotSet");
+        }
+        const mood = currentMood || "tired";
+        const response = await fetchAIResponse(
+            currentProvider, currentApiBase, currentApiKey, currentApiModel,
+            SYSTEM_PROMPT_MUSIC, buildMusicUserPrompt(mood, visualStyle),
+            activeAbortController.signal
+        );
+        if (!response.ok) throw new Error("ApiError");
+
+        let musicPrompt = await parseAIResponse(currentProvider, response);
+        musicPrompt = musicPrompt.trim().replace(/^["']|["']$/g, '');
+        console.log("Generated Music Prompt:", musicPrompt);
+
+        const audioUrl = `https://gen.pollinations.ai/audio/${encodeURIComponent(musicPrompt)}?model=elevenmusic&key=${currentApiKey}`;
+        audio.src = audioUrl;
+        document.getElementById('zen-current-track').innerText = `✨ AI 乐章`;
+
+        audio.play().then(() => {
+            isMusicPlaying = true;
+            isAudioLoading = false;
+            updateZenUI();
+            showToast(`🌿 正在播放 AI 实时谱曲`);
+        }).catch(err => {
+            isAudioLoading = false;
+            isMusicPlaying = false;
+            updateZenUI();
+            console.error("AI Music play failed:", err);
+            showToast("音频播放失败，可能是浏览器自动播放限制，请点击按钮重试。");
+        });
+    } catch (err) {
+        if (err.name === 'AbortError') { console.log('Music request aborted.'); return; }
+        console.error(err);
+        isAudioLoading = false;
+        isMusicPlaying = false;
+        updateZenUI();
+        showToast("⚠️ AI 谱曲失败，为您随机播放内置禅乐");
+        playRandomZenTrack();
+    }
+};
+
 window.adjustZenVolume = function () {
     const audio = document.getElementById('bg-music');
     const slider = document.getElementById('zen-volume-slider');
@@ -581,6 +622,8 @@ window.updateZenUI = function () {
 document.getElementById('bg-music').addEventListener('ended', function () {
     if (currentTrackIndex === 'random') {
         playRandomZenTrack();
+    } else if (currentTrackIndex === 'ai-music') {
+        playAIMusic();
     } else {
         let nextIndex = parseInt(currentTrackIndex) + 1;
         if (nextIndex >= ZEN_PLAYLIST.length) nextIndex = 0;
@@ -688,6 +731,7 @@ window.testConnection = async function () {
             base,
             key || DEFAULT_API_KEY,
             model,
+            null,
             "你好，请只回复'ping'。",
             controller.signal
         );

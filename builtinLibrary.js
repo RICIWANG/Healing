@@ -323,7 +323,7 @@ export const builtinLibrary = {
             westernPoem: "暴风中的海燕，依旧向着更辽阔的海面飞去。——高尔基",
             westernPhilosophy: "焦虑是自由的眩晕，因为你终于意识到自己拥有选择。——克尔凯郭尔",
             healingMessage: "你之所以会害怕，并不是因为你软弱。\n而是因为你真的很在乎未来，很想把事情做好。\n慢一点没关系，你不需要逼自己立刻完美。",
-            imagePrompt: "Dynamic ink wash seascape, a tiny sailboat gracefully navigating amidst towering, powerful waves, with a bright, hopeful horizon breaking through dramatic storm clouds, executed with bold, yet elegant brushstrokes."
+            imagePrompt: "Serene ink wash seascape, a small sailboat gently floating on calm waters under a quiet, light grey sky, with a soft horizon glowing in the distance, conveying peace and still hope."
         },
 
         {
@@ -350,7 +350,7 @@ export const builtinLibrary = {
             westernPoem: "漆黑风暴里的灯塔，依旧向海面发出微弱光芒。——拜伦",
             westernPhilosophy: "别试图一次看清整条路，先照亮脚下这一步就够了。——心理学语录",
             healingMessage: "你现在不用弄清人生全部方向。\n很多时候，人只是靠着眼前这一点点微光，慢慢走过最黑的夜晚。",
-            imagePrompt: "Traditional ink wash painting, a dark river flowing under heavy, ominous storm clouds, contrasted by a solitary lantern boat glowing with warm, soft light, symbolizing hope in darkness."
+            imagePrompt: "Traditional ink wash painting, a quiet river flowing gently under a soft, misty twilight sky, with a solitary lantern boat casting a warm, comforting glow on the calm water."
         },
 
         {
@@ -462,7 +462,7 @@ export const builtinLibrary = {
             westernPoem: "小船在巨浪中忽隐忽现，却始终没有失去方向的可能。——拜伦",
             westernPhilosophy: "不确定性是人类生存的常态，而非例外。——贝克尔",
             healingMessage: "你现在的摇摆感，并不奇怪。\n很多人都是在风浪里学会判断方向的。\n只要你还在前行，就已经比你想象的更稳。",
-            imagePrompt: "Dynamic ink painting, a small, resilient wooden boat gracefully navigating a turbulent sea, under dramatic clouds, rendered in a style that emphasizes strong motion contrast, yet with a sense of enduring forward movement."
+            imagePrompt: "Serene ink painting, a small wooden boat resting peacefully by a calm lakeside under soft, drifting clouds, rendered in gentle, muted tones, conveying a sense of quiet waiting and steady progress."
         },
 
         {
