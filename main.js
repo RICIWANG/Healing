@@ -88,7 +88,7 @@ window.setVisualStyle = function (style) {
     document.querySelectorAll('.style-btn').forEach(btn => btn.classList.remove('active'));
     const targetBtn = document.getElementById(`style-${style}`);
     if (targetBtn) targetBtn.classList.add('active');
-    
+
     let styleName = '国风';
     if (style === 'oil') styleName = '油画';
     if (style === 'svg') styleName = '简笔';
@@ -191,14 +191,14 @@ function renderContent(data) {
         img.src = generateMoodSVG(currentMood);
     } else {
         let promptText = data.imagePrompt || "landscape, zen atmosphere, minimalist";
-        
+
         // 动态处理风格转换以确保画面契合
         if (visualStyle === 'oil') {
             // 将可能的国风关键词替换为西方油画艺术风格
             promptText = promptText
                 .replace(/chinese (ink wash|painting|style|art)/gi, "impressionist oil painting")
                 .replace(/ink wash/gi, "oil painting");
-            promptText = `${promptText}, western impressionist oil painting style, thick textured brushstrokes, rich warm colors, masterpiece, fine art`;
+            promptText = `${promptText}, western impressionist oil painting style, thick textured brushstrokes, rich warm colors, masterpiece, fine art, replace Chinese elements with Western elements`;
         } else {
             // 确保国风下含有水墨/淡彩风格
             if (!promptText.toLowerCase().includes('ink wash') && !promptText.toLowerCase().includes('chinese')) {
@@ -206,7 +206,7 @@ function renderContent(data) {
             }
         }
 
-        const aiUrl = `https://gen.pollinations.ai/image/${encodeURIComponent(promptText.trim())}?key=${"sk_Hdxx44pPVtHNZiCJRNosKjfnAGEiriyC"}&width=1024&height=640&nologo=true`;
+        const aiUrl = `https://gen.pollinations.ai/image/${encodeURIComponent(promptText.trim())}?key=${"sk_Hdxx44pPVtHNZiCJRNosKjfnAGEiriyC"}&width=1024&height=640&nologo=true&seed=${seed}`;
         console.log("Image Prompt:", promptText.trim());
 
         // 设置安全超时（12秒），如果 AI 绘图长时间没响应则强制切换到备用
@@ -264,9 +264,9 @@ window.generateAIContent = async function () {
        - poem 字段必须是历史上真实存在的中国古诗词或现代诗原句，严禁自己编造！本次请从「${dynasty}」中寻找一句与主题相关的、不太为人知但读来动人的真实佳句。
        - philosophy 字段必须是真实存在的东方哲学语录或文学金句，严禁编造！本次请从「${philSource}」中寻找一句真实的、不太常见但极具穿透力的语录。
     2. 【西方诗词与西方哲思也必须真实】：
-       - westernPoem 字段必须是一句真实存在的西方经典诗歌或现代欧美诗歌的中文译文（如莎士比亚、里尔克、叶芝、雪莱、波德莱尔、兰波、内鲁达等的诗句），与心境主题契合，严禁编造！
-       - westernPhilosophy 字段必须是一句真实存在的西方哲学、文学或经典电影台词中文译文（如斯多葛学派、存在主义、加缪、萨特、尼采、黑塞、佩索阿等的语录），与心境契合，严禁编造！
-    3. 【避开烂大街】：绝对避开中小学必背诗句 and 最著名的哲理名言。
+       - westernPoem 字段必须是一句真实存在的西方经典文学、诗歌或现代欧美文学、诗歌的中文译文（如莎士比亚、里尔克、叶芝、雪莱、波德莱尔、兰波、内鲁达等的诗句），与心境主题相契合，严禁编造！
+       - westernPhilosophy 字段必须是一句真实存在的西方哲学、积极心理学或经典电影台词的中文译文（如斯多葛学派、存在主义、加缪、萨特、尼采、黑塞、佩索阿等的语录），与心境主题相契合，严禁编造！
+    3. 【避开烂大街】：绝对避开中小学必背诗句和最著名的哲理名言。
     4. 【宁缺勿假】：如果实在找不到符合要求的真实诗句，才可以原创，但必须署名"心屿"。原创是万不得已的最后手段，不是默认选项。
     5. 【意象融合】：文字和画面必须融入「${imageSeed}」的意象，情感基调为「${tone}」。
     6. 【画面严禁出现人物】：在描述图像（imagePrompt）时，绝对不要涉及任何人物（如老人、年轻人、近景或远景人物、人影、剪影）。请完全聚焦于纯粹的自然景物、山川湖海、树木花草或静物，以营造出空灵、静谧、无人的留白疗愈感。

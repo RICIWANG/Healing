@@ -11,508 +11,561 @@
  * - westernPoem / westernPhilosophy: 西方文学与哲学风格（油画下显示）
  */
 
+
 export const builtinLibrary = {
-    // ── 1. 疲惫 (tired) ──────────────────────────────────────────
+
+    // ─────────────────────────────────────────────
+    // 1. tired 疲惫
+    // ─────────────────────────────────────────────
+
     tired: [
+
         {
             poem: "行到水穷处，坐看云起时。——王维",
-            philosophy: "休息不是浪费时间，而是为了让灵魂赶上身体。——卡尔·瓦尔泽",
-            westernPoem: "世界变慢了，像一片秋叶在风中安稳降落。——里尔克",
-            westernPhilosophy: "在这里，除了静默，没有任何事是迫切的。——赫尔曼·黑塞",
-            healingMessage: "现在的你，值得一次彻底的放空。把世界关在门外一会儿吧，这一刻只属于你的呼吸。",
-            imagePrompt: "minimalist ink wash painting, a silent winding stream flowing through misty mountains, zen empty landscape"
+            philosophy: "疲惫并不是软弱，而是你已经独自走了很远。——卡尔·荣格",
+            westernPoem: "黄昏缓慢落在树林上，鸟群正飞回温暖的巢穴。——叶芝",
+            westernPhilosophy: "人只有停下来时，灵魂才能重新追上身体。——赫尔曼·黑塞",
+            healingMessage: "你已经很努力了。现在不用再逼自己继续撑着，今晚就慢慢松下来吧。",
+            imagePrompt: "Serene traditional ink wash painting, soft, flowing mist enveloping distant mountains, a tranquil river reflecting the gentle sky, evoking a sense of calm and release."
         },
+
         {
             poem: "采菊东篱下，悠然见南山。——陶渊明",
-            philosophy: "大自然从不着急，但一切都完成了。——老子",
-            westernPoem: "我愿以最舒缓的姿势，躺在暮色编织的草地上。——叶芝",
-            westernPhilosophy: "在最深的冬日，我终于学到，我身上有一个不可战胜的夏天。——阿尔贝·加缪",
-            healingMessage: "别赶路，去感受路。累了就停下，这本身就是一种充满力量的积蓄。",
-            imagePrompt: "watercolor painting, soft warm colors, a small cottage in a mountain valley at sunset, rustic peace"
+            philosophy: "自然界从没有一种花，会因为开得慢而感到羞愧。——阿兰·德波顿",
+            westernPoem: "暮色里的草地安静柔软，风轻轻吹动沉睡的野花。——华兹华斯",
+            westernPhilosophy: "真正的休息，不是逃避生活，而是重新恢复感受生活的能力。——罗素",
+            healingMessage: "别急着赶路了。今天哪怕只是安静坐一会儿，也已经足够。",
+            imagePrompt: "Dreamy watercolor landscape, a cozy countryside cottage nestled under a warm, fading sunset, with golden grasses swaying softly in a peaceful valley, full of gentle warmth."
         },
+
         {
             poem: "细雨湿衣看不见，闲花落地听无声。——刘长卿",
-            philosophy: "慢下来，生活就会更有意义，去倾听那些无声处的低语。——斯多葛",
-            westernPoem: "任雨水落下，洗净白昼的尘埃与喧嚣。——波德莱尔",
-            westernPhilosophy: "慢是灵魂唯一的庇护所。当我们走得足够慢，世界才会呈现它的奥秘。——米兰·昆德拉",
-            healingMessage: "即使什么都不做，这一天也是有价值的。轻轻揉揉肩膀，对自己说一句辛苦了。",
-            imagePrompt: "chinese landscape, subtle spring rain, cherry blossoms falling on a quiet mirror-like pond, elegant"
+            philosophy: "慢下来之后，你才会重新听见自己真正的声音。——梭罗",
+            westernPoem: "细雨覆盖了城市，世界像忽然放低了音量。——波德莱尔",
+            westernPhilosophy: "过度紧绷的人，最终会失去感受幸福的能力。——叔本华",
+            healingMessage: "不用把每一天都过得很有价值。今天能好好喘口气，就已经很好了。",
+            imagePrompt: "Ethereal Chinese ink painting, soft spring rain gently falling over a hushed pond, delicate flower petals silently drifting on the water, rendered in muted, soothing colors."
         },
+
         {
             poem: "晚来天欲雪，能饮一杯无？——白居易",
-            philosophy: "当你的步履显得沉重时，记得给自己温一盏无事的闲茶。——木心",
-            westernPoem: "在壁炉旁，火光亲吻着黑夜的裙角，温热着杯中的蜜酒。——罗伯特·霜",
-            westernPhilosophy: "给灵魂一点闲暇，就如同给燃烧的壁炉添一把干燥的柴火。——塞内卡",
-            healingMessage: "把紧绷的弦松开吧。如果觉得累了，就在这温暖的灯火下，沉沉睡去。",
-            imagePrompt: "cozy interior, traditional Chinese tea set, warm candlelight glow, snow scene outside a windows frame"
+            philosophy: "人在疲惫时，需要的不是答案，而是一个能安心停靠的地方。——村上春树",
+            westernPoem: "炉火轻轻摇曳，窗外的大雪覆盖了整个夜晚。——罗伯特·弗罗斯特",
+            westernPhilosophy: "灵魂也像壁炉，需要定期添柴，而不是不断燃烧。——塞内卡",
+            healingMessage: "今晚早点睡吧。那些暂时解决不了的事，明天再说也来得及。",
+            imagePrompt: "Classical ink wash interior, a single ceramic tea cup illuminated by soft candlelight, casting a warm amber glow, with snow gently falling outside a traditional lattice window, evoking cozy stillness."
         },
-        {
-            poem: "日落狐狸眠冢上，夜深猫头鹰啸松头。——陆游",
-            philosophy: "顺从身体的节奏，疲惫时便入睡，这是大自然最古老的智慧。——庄子",
-            westernPoem: "野兽已回到了洞穴，森林盖上了深蓝的夜被。——威廉·布莱克",
-            westernPhilosophy: "睡眠是向大自然借贷力量的唯一方式，今晚请慷慨地休息。——阿瑟·叔本华",
-            healingMessage: "白天已经过去了，所有的繁重也可以放下了。学着像小动物一样蜷缩起来睡个好觉吧。",
-            imagePrompt: "impressionist oil painting, a sleepy fox curled under a massive ancient tree, quiet twilight forest"
-        },
+
         {
             poem: "山气日夕佳，飞鸟相与还。——陶渊明",
-            philosophy: "倦鸟归巢，夕阳入山。现在的你，也可以像飞鸟一样安稳降落。——古德",
-            westernPoem: "夕阳的余晖涂抹在云端，飞鸟正振翅飞往永恒的家乡。——雪莱",
-            westernPhilosophy: "人应当花时间让自己无所事事，直到你的灵性重新变得饱满。——赫尔曼·黑塞",
-            healingMessage: "倦鸟归巢，夕阳入山。现在的你，也可以像飞鸟一样收起翅膀，安稳降落了。",
-            imagePrompt: "oriental ink style, flock of birds flying back to a misty mountain ridge during golden hour sunset"
+            philosophy: "所有生命都会本能地寻找归处，人也一样。——荣格",
+            westernPoem: "晚霞覆盖天空，飞鸟正穿越金色云层归家。——雪莱",
+            westernPhilosophy: "人必须允许自己偶尔无所事事。——赫尔曼·黑塞",
+            healingMessage: "别再勉强自己继续飞了。现在的你，也可以慢慢降落了。",
+            imagePrompt: "Graceful oriental sunset landscape, flocks of birds gently soaring towards mist-shrouded mountains, bathed in soft, golden light, creating a tranquil and hopeful atmosphere."
         },
+
         {
             poem: "小楫轻舟，梦入芙蓉浦。——周邦彦",
-            philosophy: "任轻舟划过无事的湖面，不去追问终点在何处。——禅宗",
-            westernPoem: "让你的心在无波的梦境湖面随波飘荡。——保罗·魏尔伦",
-            westernPhilosophy: "让你的思想如一叶孤舟，在静谧的意识之海里自在漂浮。——罗曼·罗兰",
-            healingMessage: "让你的心驾一叶轻舟，摇晃在满池荷花的梦境里。闭上眼，随波逐流吧。",
-            imagePrompt: "soft pastel color drawing, a tiny boat sleeping among giant floating lotus leaves, misty green water"
+            philosophy: "真正的安宁，不是世界停止摇晃，而是你终于不再抗拒漂流。——克尔凯郭尔",
+            westernPoem: "月光在湖面轻轻摇晃，像一场温柔而漫长的梦。——魏尔伦",
+            westernPhilosophy: "有时候，放任意识漂浮，也是一种疗愈。——罗曼·罗兰",
+            healingMessage: "别再紧紧抓住所有事情了。让自己像小船一样，轻轻漂一会儿吧。",
+            imagePrompt: "Dreamy watercolor scene, a tiny wooden boat gently drifting amidst giant, soft lotus leaves on a misty, verdant lake, evoking peace and surrender."
         },
+
         {
             poem: "万物静观皆自得，四时佳兴与人同。——程颢",
-            philosophy: "闭上眼睛，听风吹过窗棂的声音。大自然正在用它的节奏，悄悄为你疗伤。——知己",
-            westernPoem: "侧耳倾听吧，微风在树叶的缝隙里演奏小夜曲。——约翰·济慈",
-            westernPhilosophy: "如果一个人能静静地坐一个小时，许多焦虑都会烟消云散。——阿兰",
-            healingMessage: "闭上眼睛，听风吹过窗棂的声音。大自然正在用它的节奏，悄悄为你疗伤。",
-            imagePrompt: "wind chimes swaying gently in a breezy balcony, warm sunlight shadow"
+            philosophy: "世界并没有催促你，是你一直没有允许自己停下。——心理学语录",
+            westernPoem: "风穿过树叶的缝隙，黄昏像一首缓慢的小夜曲。——济慈",
+            westernPhilosophy: "安静不是空白，而是精神重新生长的土壤。——尼采",
+            healingMessage: "闭上眼休息一下吧。你不需要时时刻刻都表现得坚强。",
+            imagePrompt: "Serene zen illustration, delicate wind chimes softly swaying on a quiet balcony, bathed in afternoon sunlight, casting gentle, moving shadows, evoking profound peace."
         },
+
         {
             poem: "只在此山中，云深不知处。——贾岛",
-            philosophy: "迷失在云雾里也是一种浪漫。今天就别找路了，允许自己隐入群山。——隐者",
-            westernPoem: "云雾是群山的衣裳，它将一切寻找都温柔地藏匿。——华兹华斯",
-            westernPhilosophy: "真正的闲暇，是不去寻找闲暇的意义。——庄子",
-            healingMessage: "迷失在云雾里也是一种浪漫。今天就别找路了，允许自己隐入群山，好好休息。",
-            imagePrompt: "foggy mountains painting, deep valley hidden in heavy clouds, green pine tree top emerging"
+            philosophy: "迷失在云雾里，并不一定比拼命赶路更糟。——庄子",
+            westernPoem: "群山被浓雾缓慢吞没，整个世界安静得像沉睡。——华兹华斯",
+            westernPhilosophy: "真正的闲暇，是忘记效率之后的自由。——罗素",
+            healingMessage: "今天就别急着找到方向了。允许自己藏进云里休息一下。",
+            imagePrompt: "Poetic foggy mountain landscape, a deep valley gracefully hidden in swirling clouds, with ancient pine trees softly emerging from the mist, conveying tranquil solitude."
         },
+
         {
             poem: "松风吹解带，山月照弹琴。——王维",
-            philosophy: "解开束缚，松开拳头。任清风拂过脸庞，月光轻抚琴弦，在这里静静沉淀下来。——闲心",
-            westernPoem: "月光像一首无声的奏鸣曲，洒落在林间空地上。——弗里德里希·席勒",
-            westernPhilosophy: "人需要有一段不慌不忙的时间，什么也不去思考。——汪曾祺",
-            healingMessage: "解开束缚，松开拳头。任清风拂过脸庞，月光轻抚琴弦，在这里静静沉淀下来。",
-            imagePrompt: "chinese ink painting, a solitary guqin resting on a stone table under a pine tree, a bright full moon shining through branches"
+            philosophy: "人需要一段不被打扰的时间，重新与内心相处。——汪曾祺",
+            westernPoem: "月光落在林间空地上，像无声的银色乐曲。——席勒",
+            westernPhilosophy: "安静并不意味着空虚，它意味着精神终于松开。——叔本华",
+            healingMessage: "先别想太多了。让风吹一吹，让脑袋空一会儿吧。",
+            imagePrompt: "Traditional Chinese ink art, a lone guqin bathed in soft moonlight under a graceful pine tree, with branches casting gentle shadows, evoking a calm and reflective night."
+        },
+
+        {
+            poem: "日长睡起无情思，闲看儿童捉柳花。——杨万里",
+            philosophy: "真正成熟的人，懂得允许自己偶尔像孩子一样发呆。——黑塞",
+            westernPoem: "午后的阳光缓慢铺满草地，时间像停止流动一样。——普鲁斯特",
+            westernPhilosophy: "幸福有时只是暂时停止自我要求。——阿兰·德波顿",
+            healingMessage: "不用一直保持高效率。偶尔浪费一点时间，也没有关系。",
+            imagePrompt: "Nostalgic watercolor scene, a lazy summer afternoon with children playfully chasing willow catkins under the soft, golden sunlight filtering through willow trees, evoking gentle joy and freedom."
         }
     ],
 
-    // ── 2. 孤单 (lonely) ──────────────────────────────────────────
+    // lonely
     lonely: [
         {
             poem: "花间一壶酒，独酌无相亲。举杯邀明月，对影成三人。——李白",
-            philosophy: "孤独是忧愁的伴侣，也是精神活动的温床。——阿瑟·叔本华",
-            westernPoem: "我与我的影子并肩而立，月亮是我们共同的知己。——爱米丽·狄金森",
-            westernPhilosophy: "孤独是生命中必经的留白。在无人打扰的时刻，你终于可以完完整整地拥有自己。——荣格",
-            healingMessage: "孤独是生命中必经的留白。在无人打扰的时刻，你终于可以完完整整地拥有自己。",
-            imagePrompt: "minimalist ink painting, a single wooden boat on a vast misty lake, glowing full moon reflection"
+            philosophy: "孤独并不总意味着缺失，有时它只是灵魂终于回到了自己身边。——叔本华",
+            westernPoem: "月光落在空荡的长椅上，像有人刚刚离开。——狄金森",
+            westernPhilosophy: "只有能够独处的人，才真正拥有自由。——尼采",
+            healingMessage: "如果今天没人理解你，也没关系。至少你终于可以诚实地陪着自己。",
+            imagePrompt: "Minimalist ink wash painting, a luminous full moon softly illuminating a tranquil lake, with a single, small wooden boat gently floating amidst a veil of mist, reflecting shimmering silver."
         },
+
         {
             poem: "谁见幽人独往来，缥缈孤鸿影。——苏轼",
-            philosophy: "你是一只优雅飞翔的孤鸿。哪怕无人理解你的高度，夜空也永远包容着你的轨迹。——知己",
-            westernPoem: "一只孤雁划破漫长的暮色，它扇动着自由与尊严的羽翼。——威廉·华兹华斯",
-            westernPhilosophy: "一个人必须学会孤独，才能真正理解自由的重量。——让-保罗·萨特",
-            healingMessage: "你是一只优雅飞翔的孤鸿。哪怕无人理解你的高度，夜空也永远包容着你的轨迹。",
-            imagePrompt: "traditional chinese painting, a lone white crane soaring through soft clouds over foggy mountain tops"
+            philosophy: "人只有经历孤独，才会真正认识自己的形状。——荣格",
+            westernPoem: "月光照在孤单的背影上，像一个温柔的拥抱。——雪莱",
+            westernPhilosophy: "孤独是一种能力，而不是惩罚。——里尔克",
+            healingMessage: "不是所有人都能理解你，但你的存在，本身就已经足够珍贵。",
+            imagePrompt: "Elegant traditional Chinese painting, a lone crane gracefully soaring above a vast sea of clouds, bathed in the soft, pale glow of moonlight, conveying solitary majesty."
         },
+
         {
             poem: "驿外断桥边，寂寞开无主。——陆游",
-            philosophy: "哪怕开在偏僻的断桥，花也依旧是花，你的芬芳和美丽从不需要别人的注视来证明。——心屿",
-            westernPoem: "一朵野蔷薇在无人的荒原深处悄然绽放，将芳香献给星空。——约翰·济慈",
-            westernPhilosophy: "孤独是从外部寻求承认的终结。——奥修",
-            healingMessage: "哪怕开在偏僻的断桥，花也依旧是花，你的芬芳 and 美丽从不需要别人的注视来证明。",
-            imagePrompt: "simple sketch, a branch of plum blossom in thick snow, minimalist white space, eastern charm"
+            philosophy: "真正美丽的花，不需要观众才会盛开。——纪伯伦",
+            westernPoem: "荒野里的野蔷薇，在无人看见的地方安静绽放。——济慈",
+            westernPhilosophy: "成熟意味着：即使无人鼓掌，你也仍愿意盛开。——阿德勒",
+            healingMessage: "别怀疑自己。即使没人看见，你也依然闪闪发亮。",
+            imagePrompt: "Delicate minimalist snow landscape, a single branch of vibrant red plum blossoms breaking through the pristine white, rendered in an elegant Eastern composition, symbolizing quiet resilience."
         },
+
         {
             poem: "落叶他乡树，寒灯独夜人。——马戴",
-            philosophy: "他乡的冷雨和孤灯，虽然微弱，却把你内心的轮廓照得无比清晰。——哲思",
-            westernPoem: "落叶随风飘向远方，一盏孤灯静候着夜的归人。——波德莱尔",
-            westernPhilosophy: "人是在孤独中发现自己的，那是与灵魂深处自我的重逢。——卡尔·荣格",
-            healingMessage: "他乡的冷雨和孤灯，虽然微弱，却把你内心的轮廓照得无比清晰。你比自己想象的更坚强。",
-            imagePrompt: "oil painting style, a cozy indoor windowsill looking out to a rainy city street at twilight, warm glowing desk lamp inside"
+            philosophy: "人在异乡时，灵魂会变得格外清醒。——黑塞",
+            westernPoem: "落叶归根，终究是要回到原点，哪怕那个点已经变了样。——雪莱",
+            westernPhilosophy: "孤独让人痛苦，也让人完整。——加缪",
+            healingMessage: "你一个人熬过的这些夜晚，终究会变成你内心的力量。",
+            imagePrompt: "Classic ink wash night scene, a warm, soft glow from an oil lamp illuminating a solitary desk through a rain-streaked wooden window, creating an intimate, melancholic, yet comforting atmosphere."
         },
+
         {
             poem: "永夜角声悲自语，中天月色好谁看。——杜甫",
-            philosophy: "月光这么美，不用跟谁分享也很好。今晚，就把这清澈的光芒，悉数送给沉思的自己。——心屿",
-            westernPoem: "明月悬挂在寂静的中天，它是所有夜行者灵魂的明灯。——雪莱",
-            westernPhilosophy: "如果你在孤独时感到寂寞，说明你没有和你自己成为朋友。——让-保罗·萨特",
-            healingMessage: "月光这么美，不用跟谁分享也很好。今晚，就把这清澈的光芒，悉数送给沉思的自己。",
-            imagePrompt: "impressionism oil painting, a glowing moon suspended in a deep purple and blue starry sky, starry dust"
+            philosophy: "有些美，不一定非要分享给谁。——朱光潜",
+            westernPoem: "月亮安静悬挂在黑夜中央，像沉默的守望者。——雪莱",
+            westernPhilosophy: "如果你能和自己和平相处，孤独也会变得柔软。——萨特",
+            healingMessage: "今晚的月光很好。就算没人陪你看，它也一样属于你。",
+            imagePrompt: "Deep blue, ethereal night sky, a luminous full moon casting a gentle glow over a quiet, softly rippling sea, with scattered, dreamy stars, conveying peaceful solitude."
         },
+
         {
             poem: "片云天共远，永夜月同孤。——杜甫",
-            philosophy: "天上的云、海里的岛，都是孤独的。我们共享着这份孤独，便也是一种无声的连接。——知己",
-            westernPoem: "天空中漂浮的一朵孤云，是大地上漂泊者的投影。——里尔克",
-            westernPhilosophy: "宇宙就是一朵孤单的花，而你我是花瓣上的微尘。——莱纳·玛利亚·里尔克",
-            healingMessage: "天上的云、海里的岛，都是孤独的。我们共享着这份孤独，便也是一种无声的连接。",
-            imagePrompt: "digital art, a glowing glowing isolated island in the middle of a dark, calm deep ocean under stars"
+            philosophy: "所有人都在以不同方式经历孤独。——村上春树",
+            westernPoem: "永夜的月色，象一位温柔的母亲，轻抚着每一位孤独的灵魂。——雪莱",
+            westernPhilosophy: "意识到彼此都孤独，本身就是一种连接。——马丁·布伯",
+            healingMessage: "你不是世界上唯一感到孤单的人。所以别再责怪自己了。",
+            imagePrompt: "Vast ink wash seascape, a solitary rocky island serenely resting amidst a dark, boundless ocean, with scattered stars softly reflected on the water, evoking quiet, expansive peace."
         },
+
         {
             poem: "独立寒秋，湘江北去，橘子洲头。——毛泽东",
-            philosophy: "风再冷，也吹不散你眼中的坚毅。独立江头的从容，是给这个喧嚣世界最安静的回答。——心屿",
-            westernPoem: "我独自站在陡峭的悬崖，风从北方的海面吹来。——拜伦",
-            westernPhilosophy: "孤独是一座桥，通往内心深处真正的平静。——马可·奥勒留",
-            healingMessage: "风再冷，也吹不散你眼中的坚毅。独立江头的从容，是给这个喧嚣世界最安静的回答。",
-            imagePrompt: "landscape oil painting, an expansive autumn riverbank at dawn, cool tones, red maple leaves scattered"
+            philosophy: "真正强大的人，往往习惯独自站立。——尼采",
+            westernPoem: "寒风吹过悬崖，远方海浪低沉翻涌。——拜伦",
+            westernPhilosophy: "孤独是通往内在秩序的桥梁。——马可·奥勒留",
+            healingMessage: "哪怕现在只有你一个人，也别低头。你已经走得很远了。",
+            imagePrompt: "Majestic traditional landscape painting, a lone figure standing firmly on an autumn riverbank, gazing at vast, flowing water, rendered in cold grey and warm ochre tones, with distant, stoic mountains."
         },
+
         {
-            poem: "我有明珠一颗，久被尘劳关锁。如今尘尽光生，照破山河万朵。——茶陵郁禅师",
-            philosophy: "那些被冷落的时光，正是你在擦拭明珠的过程。等尘尽光生，你会发现自己其实无比璀璨。——禅心",
-            westernPoem: "在最深的黑暗中，我的灵魂正闪烁着纯净无暇的光芒。——爱伦·坡",
-            westernPhilosophy: "孤独是生命中最好的礼物，它逼迫你开始往内看。——心理学语录",
-            healingMessage: "那些被冷落的时光，正是你在擦拭明珠的过程。等尘尽光生，你会发现自己其实无比璀璨。",
-            imagePrompt: "surreal digital art, a glowing golden orb sitting on dark wet stones, warm light reflection"
+            poem: "我有明珠一颗，久被尘劳关锁。——茶陵郁禅师",
+            philosophy: "孤独时，人会重新看见内心真正珍贵的部分。——荣格",
+            westernPoem: "黑暗深处，一颗金色光点仍在安静闪烁。——爱伦·坡",
+            westernPhilosophy: "向内探索，是孤独给予人的礼物。——奥修",
+            healingMessage: "别因为暂时无人靠近，就否定自己的光。",
+            imagePrompt: "Classical ink painting, a luminous, softly glowing golden pearl resting gently on dark, wet river stones, emanating a subtle radiance, in a serene zen still life."
         },
+
         {
             poem: "寒蝉凄切，对长亭晚，骤雨初歇。——柳永",
-            philosophy: "有些悲伤只能由自己收藏，在雨过天晴的长亭晚风里，允许自己安静地宣泄出来。——心屿",
-            westernPoem: "雨水敲打着落叶，仿佛秋天无言的叹息。——魏尔伦",
-            westernPhilosophy: "孤独就是你站在人群中，却发现无人能听懂你的歌唱。——费尔南多·佩索阿",
-            healingMessage: "有些悲伤只能由自己收藏，在雨过天晴的长亭晚风里，允许自己安静地宣泄出来。",
-            imagePrompt: "oriental ink style, a classical pavilion fading into the rain mist, bamboo blowing in the wind"
+            philosophy: "有些情绪，需要被安静地经历，而不是立刻摆脱。——欧文·亚隆",
+            westernPoem: "秋雨敲打长椅，风吹散最后一片落叶。——魏尔伦",
+            westernPhilosophy: "真正的孤独，是没有人能听懂你的沉默。——佩索阿",
+            healingMessage: "想哭就哭一会儿吧。别总急着把情绪藏起来。",
+            imagePrompt: "Melancholic oriental pavilion scene, gentle rain drifting through soft mist, bamboo swaying subtly in the wind, conveying a quiet, introspective atmosphere."
         },
+
         {
             poem: "柴门闻犬吠，风雪夜归人。——刘长卿",
-            philosophy: "尽管路途漫长且风雪交加，但要相信，总有一盏灯在冷夜里等待着那个风雪归人。——知己",
-            westernPoem: "雪花在窗外狂舞，而屋内的炉火静静地期待着归客的脚步。——海涅",
-            westernPhilosophy: "在最深的孤独里，往往孕育着最温暖的归巢之愿。——赫尔曼·黑塞",
-            healingMessage: "尽管路途漫长且风雪交加，但要相信，总有一盏灯在冷夜里等待着那个风雪归人。",
-            imagePrompt: "traditional watercolor, a warm light shining from a wooden cottage window in a heavy snowstorm"
+            philosophy: "所有人都在寻找一盏愿意等自己的灯。——黑塞",
+            westernPoem: "暴雪覆盖夜路，远方木屋仍透出温暖灯光。——海涅",
+            westernPhilosophy: "最深的孤独里，也藏着最强烈的归属渴望。——弗洛姆",
+            healingMessage: "请相信，总会有人愿意在风雪里等你回家。",
+            imagePrompt: "Heartwarming watercolor, a cozy cottage light glowing softly amidst a heavy snowstorm, creating a comforting, inviting scene on a peaceful winter night."
         }
     ],
 
-    // ── 3. 怀旧 (nostalgic) ──────────────────────────────────────
     nostalgic: [
+
         {
             poem: "春风又绿江南岸，明月何时照我还。——王安石",
-            philosophy: "往事如烟，虽不可留，但那些曾经温暖过你的瞬间，早已化作你体内不可分割的养分。——哲思",
-            westernPoem: "时间带走了玫瑰，却留下了荆棘丛中曾经的花香。——莎士比亚",
-            westernPhilosophy: "回忆是唯一能把我们带回过去而不改变它的方式。——马塞尔·普鲁斯特",
-            healingMessage: "往事如烟，虽不可留，但那些曾经温暖过你的瞬间，早已化作你体内不可分割的养分。",
-            imagePrompt: "warm watercolor, a classical southern Chinese courtyard in autumn, golden fallen leaves, nostalgic light"
+            philosophy: "怀念过去，并不是因为无法前进，而是因为那些时光真实地温暖过你。——普鲁斯特",
+            westernPoem: "旧日的花香仍停留在空气里，只是并肩的人已经远去。——叶芝",
+            westernPhilosophy: "记忆不是为了困住我们，而是提醒我们曾怎样热烈地活过。——罗兰·巴特",
+            healingMessage: "你会怀念，说明那些日子真的很重要。别急着把它们推远，它们本来就是你生命的一部分。",
+            imagePrompt: "Warm watercolor painting, an old Jiangnan courtyard bathed in soft, golden evening light after a gentle rain, with drifting leaves, evoking a deep sense of tranquil nostalgia."
         },
+
         {
             poem: "去年今日此门中，人面桃花相映红。——崔护",
-            philosophy: "那些错过的面孔和桃花，都停留在了最好的时间里。留存美好的想念，然后轻装出发。——心屿",
-            westernPoem: "我们曾共同漫步在金色的阳光里，如今只有落叶记得那一幕。——魏尔伦",
-            westernPhilosophy: "我们不是在回忆过去，而是在借助回忆构建现在的自己。——加斯东·巴什拉",
-            healingMessage: "那些错过的面孔和桃花，都停留在了最好的时间里。留存美好的想念，然后轻装出发。",
-            imagePrompt: "ink wash painting with soft pink colors, a single wooden door with blooming peach blossom branch"
+            philosophy: "有些相遇之所以难忘，是因为它们只出现一次。——博尔赫斯",
+            westernPoem: "春天仍旧准时归来，只是曾经握住的那只手已经消失在人海。——魏尔伦",
+            westernPhilosophy: "时间真正带走的，并不是记忆，而是重新经历它的机会。——加缪",
+            healingMessage: "别责怪自己一直记得。有些人和某些瞬间，本来就值得被长久收藏。",
+            imagePrompt: "Dreamy watercolor, soft pink peach blossoms gently framing an ancient wooden door, with delicate petals drifting in a warm spring haze, imbued with classical warmth and tenderness."
         },
+
         {
             poem: "最是人间留不住，朱颜辞镜花辞树。——王国维",
-            philosophy: "人生的无常是常态。不必强求留住朱颜或落花，至少我们曾热烈地拥有过那个春天。——哲思",
-            westernPoem: "青春的容颜随风而逝，唯有灵魂深处的芬芳长存。——济慈",
-            westernPhilosophy: "逝去的时间是一面镜子，让我们看清自己行走的轨迹。——列夫·托尔斯泰",
-            healingMessage: "人生的无常是常态。不必强求留住朱颜或落花，至少我们曾热烈地拥有过那个春天。",
-            imagePrompt: "minimalist watercolor, red and orange leaves drifting away on a flowing clear river stream"
+            philosophy: "所有美好的事物，都因为短暂才格外动人。——叔本华",
+            westernPoem: "青春像傍晚的金色海面，在你意识到之前就已经缓缓退潮。——济慈",
+            westernPhilosophy: "人会因为时间流逝而悲伤，也会因此学会珍惜。——托尔斯泰",
+            healingMessage: "别害怕怀念从前。你不是停在过去，而是在认真告别曾经的自己。",
+            imagePrompt: "Poetic watercolor, golden and crimson autumn leaves softly floating on a quiet river, reflecting the fading sunset in soft, diffused tones, evoking gentle melancholy."
         },
+
         {
             poem: "闲潭落花拂手还，江水流春去不回。——张若虚",
-            philosophy: "青春和流水一样一去不返。别难过，每一滴水都有它要去的大海，你也有你要去的远方。——知己",
-            westernPoem: "落花漂流在静静的溪流上，那是逝去岁月无言的告白。——华兹华斯",
-            westernPhilosophy: "所有的出发，都是为了寻找归宿。——诺瓦利斯",
-            healingMessage: "青春和流水一样一去不返。别难过，每一滴水都有它要去的大海，你也有你要去的远方。",
-            imagePrompt: "oriental pastel painting, fallen cherry blossom petals floating on smooth gentle river ripples at dusk"
+            philosophy: "青春最大的遗憾，不是结束，而是结束时我们并未察觉。——黑塞",
+            westernPoem: "落花顺着溪流远去，像那些再也无法回头的旧时光。——华兹华斯",
+            westernPhilosophy: "时间从不回头，但记忆会一次次替我们回望。——普鲁斯特",
+            healingMessage: "有些日子虽然已经过去，但它们留下的温柔，会一直陪着你往前走。",
+            imagePrompt: "Ethereal watercolor, fallen cherry blossom petals gently drifting on a river at dusk, with soft ripples and a delicate pastel aesthetic, evoking a sense of fleeting beauty."
         },
+
         {
             poem: "旧时王谢堂前燕，飞入寻常百姓家。——刘禹锡",
-            philosophy: "沧海桑田的巨变，最终都落在了寻常的烟火气里。在日常的温暖中，寻找时间的抚慰吧。——知己",
-            westernPoem: "昔日的宫殿已化为废墟，唯有野燕仍在古墙间低飞筑巢。——拜伦",
-            westernPhilosophy: "历史由遗忘和回忆交织而成，而个人也是如此。——豪尔赫·路易斯·博尔赫斯",
-            healingMessage: "沧海桑田的巨变，最终都落在了寻常的烟火气里。在日常的温暖中，寻找时间的抚慰吧。",
-            imagePrompt: "chinese village houses with black tiles and white walls, two swallows flying under the eaves"
+            philosophy: "世事变化无常，而真正留存下来的，往往是最普通的温暖。——汪曾祺",
+            westernPoem: "废弃庭院里的燕子，依旧重复着很多年前的春天。——拜伦",
+            westernPhilosophy: "历史并不是消失，而是换一种方式停留在人间。——博尔赫斯",
+            healingMessage: "别难过那些改变。很多珍贵的东西，其实一直都藏在平凡生活里。",
+            imagePrompt: "Gentle traditional Chinese painting, swallows nesting under the old roof tiles of quaint village houses, bathed in soft afternoon sunlight, evoking enduring peace."
         },
+
         {
             poem: "重叠泪痕缄锦字，人生只有情难死。——戴叔伦",
-            philosophy: "那些被折叠起来的信纸、写过的字，虽然渐渐泛黄，但那份纯粹的情感永远亮丽如新。——心屿",
-            westernPoem: "尘封的旧信里，每一个字迹依然滚烫，跳动着昔日的心跳。——叶芝",
-            westernPhilosophy: "只要我们还在思念，那些失去的东西就没有真正离去。——木心",
-            healingMessage: "那些被折叠起来的信纸、写过的字，虽然渐渐泛黄，但那份纯粹的情感永远亮丽如新。",
-            imagePrompt: "vintage composition, an open handwritten paper letter on a wooden desk, retro glasses, warm light shadow"
+            philosophy: "真正深刻的感情，不会因为时间过去就彻底熄灭。——弗洛姆",
+            westernPoem: "旧信纸上的字迹已经褪色，但当年的心跳依旧滚烫。——叶芝",
+            westernPhilosophy: "爱会改变形式，但不会真正消失。——荣格",
+            healingMessage: "那些曾让你认真爱过的人和事，并没有白白出现过。",
+            imagePrompt: "Classical still life, a handwritten letter with faded ink resting on an aged wooden desk, illuminated by the warm, soft glow of an oil lamp, with dried flowers, evoking tender memory."
         },
-        {
-            poem: "当时共客长安，似二月初度。——姜夔",
-            philosophy: "回首当年在繁华里结伴同行的日子，就像早春的初遇。哪怕天各一方，那道光依然明亮。——知己",
-            westernPoem: "我们曾在巴黎的街头并肩看雨，那是岁月最温润的笔触。——波德莱尔",
-            westernPhilosophy: "记忆是灵魂唯一的避难所。——赫尔曼·黑塞",
-            healingMessage: "回首当年在繁华里结伴同行的日子，就像早春的初遇。哪怕天各一方，那道光依然明亮。",
-            imagePrompt: "impressionist street scene, blurry lights of an old city, soft warm rain reflection on pavement"
-        },
+
         {
             poem: "同来望月人何处？风景依稀似去年。——赵嘏",
-            philosophy: "风景之所以美丽，是因为其中有你回忆的投射。——朱光潜",
-            westernPoem: "同一轮明月照亮了无人的长椅，风景如画，只是少了一个同行的人。——佩索阿",
-            westernPhilosophy: "对逝去时光的叹息，说明我们曾经那样真切且热烈地爱过。——罗曼·罗兰",
-            healingMessage: "月亮还是那一轮，风也依旧温柔。就算身边少了一双眼睛，你也可以代替他们看完这人间盛景。",
-            imagePrompt: "aesthetic landscape, a wooden balcony looking out to a vast silver moonlit ocean, empty chair"
+            philosophy: "风景之所以令人怀念，是因为它曾经装满了某个人的身影。——朱光潜",
+            westernPoem: "月光依旧覆盖长椅，只是身旁的位置已经空了很久。——佩索阿",
+            westernPhilosophy: "我们真正思念的，往往不是地方，而是那时的自己。——阿兰·德波顿",
+            healingMessage: "有时候你怀念的，不只是某个人，而是那个曾经会笑得很轻松的自己。",
+            imagePrompt: "Serene moonlit balcony overlooking a quiet, vast sea, an empty wooden chair gently positioned, bathed in soft silver-blue night tones, evoking contemplative longing."
         },
+
         {
             poem: "今人不见古时月，今月曾经照古人。——李白",
-            philosophy: "古今的月光是一样的。你现在的思绪，前人也曾有过。跨越时空的共鸣，也是一种陪伴。——知己",
-            westernPoem: "这清冷的月光，也曾照亮过千年以前苏格拉底的黑夜。——雪莱",
-            westernPhilosophy: "时间并不流逝，流逝的是我们。——阿兰",
-            healingMessage: "古今的月光是一样的。你现在的思绪，前人也曾有过。跨越时空的共鸣，也是一种陪伴。",
-            imagePrompt: "chinese scroll style, a silver crescent moon hanging high over dark bamboo silhouettes, starry dust"
+            philosophy: "跨越时间的共鸣，会让人忽然没那么孤单。——木心",
+            westernPoem: "同一轮月亮，也曾照亮千年前沉思的人群。——雪莱",
+            westernPhilosophy: "时间流逝的同时，人类的情感却始终相通。——卡尔·萨根",
+            healingMessage: "你现在经历的情绪，很多人也曾经历过。所以别觉得只有自己被困在回忆里。",
+            imagePrompt: "Traditional Chinese scroll painting, a luminous silver crescent moon gracefully arcing above delicate bamboo silhouettes, set against a vast, softly starry sky, evoking timeless connection."
         },
-        {
-            poem: "从此无心爱良夜，任他明月下西楼.——李益",
-            philosophy: "有些执念会让我们看不见今晚的月光。允许自己为过去道别，重新爱上这良夜吧。——心屿",
-            westernPoem: "我关上回忆的窗户，任由冷冽的月色流淌在空荡的走廊。——狄金森",
-            westernPhilosophy: "学会放手过去，我们才能腾出双手拥抱现在。——卡尔·荣格",
-            healingMessage: "有些执念会让我们看不见今晚的月光。允许自己为过去道别，重新爱上这良夜吧。",
-            imagePrompt: "elegant classical window shadow, soft moonlight casting long diagonal bars on a tatami mat"
-        }
-    ],
 
-    // ── 4. 焦虑 (anxious) ──────────────────────────────────────────
+        {
+            poem: "从此无心爱良夜，任他明月下西楼。——李益",
+            philosophy: "有些遗憾不会真正消失，但它会慢慢变得温柔。——村上春树",
+            westernPoem: "冷色月光铺满长廊，像旧日感情最后的余温。——狄金森",
+            westernPhilosophy: "真正的放下，不是遗忘，而是不再抗拒回忆。——欧文·亚隆",
+            healingMessage: "别急着逼自己彻底释怀。有些东西，本来就需要很长时间慢慢放下。",
+            imagePrompt: "Melancholic and elegant ink wash interior, quiet moonlight gently streaming through an old wooden window, casting long, soft shadows on the floor, evoking a sense of gentle acceptance."
+        },
+
+        {
+            poem: "而今识尽愁滋味，欲说还休。——辛弃疾",
+            philosophy: "成长意味着：有些情绪终于无法轻易说出口。——尼采",
+            westernPoem: "深秋的风吹过旧街道，很多故事最终都沉默下来。——里尔克",
+            westernPhilosophy: "成熟的人，会把许多情感安静收藏在心里。——荣格",
+            healingMessage: "你现在的沉默，并不是冷漠。只是有些回忆，已经深到无法轻易开口。",
+            imagePrompt: "Poetic ink wash autumn lane, golden fallen leaves softly scattered on an ancient stone path, illuminated by a dim, warm lantern glow, creating a serene and introspective evening atmosphere."
+        }
+
+    ],
     anxious: [
+
         {
             poem: "莫听穿林打叶声，何妨吟啸且徐行。——苏轼",
-            philosophy: "风雨吹打叶子，那是大自然的声音。你尽管走你的路，雨总会停的，不必为它乱了脚步。——心屿",
-            westernPoem: "任风暴在橡树林中咆哮，我只管拉紧衣领，平静地前行。——罗伯特·霜",
-            westernPhilosophy: "痛苦是不可避免的，但焦虑受苦是你的选择。——佛陀",
-            healingMessage: "风雨吹打叶子，那是大自然的声音。你尽管走你的路，雨总会停的，不必为它乱了脚步。",
-            imagePrompt: "abstract ink wash, wind blowing through a bamboo forest, fluid sweeping strokes, calm grey tones"
+            philosophy: "焦虑来源于试图控制未来，而生命本身从来无法被完全预测。——克尔凯郭尔",
+            westernPoem: "风暴穿过橡树林，而远方仍有一盏灯安静亮着。——罗伯T.弗罗斯特",
+            westernPhilosophy: "真正让人痛苦的，并不是未知，而是对未知的持续抗拒。——欧文·亚隆",
+            healingMessage: "你现在不需要立刻把所有问题都解决。\n先让呼吸慢下来，先把肩膀放松一点。\n很多让你害怕的事情，其实并不会像想象中那样失控。",
+            imagePrompt: "Abstract ink wash painting, gentle wind softly rustling through a bamboo forest, rendered in delicate grey tones, with a calm and ethereal atmospheric composition, conveying peace amidst movement."
         },
+
         {
             poem: "回首向来萧瑟处，归去，也无风雨也无晴。——苏轼",
-            philosophy: "试着只关注当下的这一次呼吸。把注意力从不可控的未来收回来，这一刻，你是安全的。——知己",
-            westernPoem: "风暴过后，海面归于死寂，太阳正重新在大地涂抹金光。——雪莱",
-            westernPhilosophy: "不要为明天忧虑，因为明天自有明天的忧虑，一天的难处一天当就够了。——马太福音",
-            healingMessage: "试着只关注当下的这一次呼吸。把注意力从不可控的未来收回来，这一刻，你是安全的。",
-            imagePrompt: "peaceful landscape, a single white bird standing still in a silent shallow pond, morning fog"
+            philosophy: "人最大的自由，是不再被情绪推着奔跑。——斯多葛学派",
+            westernPoem: "暴雨退去之后，海面恢复了近乎寂静的平稳。——雪莱",
+            westernPhilosophy: "不要为明天提前受苦，因为明天尚未真正到来。——塞内卡",
+            healingMessage: "别再一遍遍预演那些还没发生的坏结果了。\n你已经很累了。\n这一刻先坐下来，好好感受一下自己其实仍然是安全的。",
+            imagePrompt: "Serene watercolor lake, gently enveloped in soft fog, with a single, pristine white bird standing perfectly still in the shallow water, bathed in calm morning light, evoking quiet assurance."
         },
+
         {
             poem: "长风破浪会有时，直挂云帆济沧海。——李白",
-            philosophy: "你现在的焦虑，是因为你太想做好了。放轻松，你的能力配得上你的野心，允许自己慢慢来。——知己",
-            westernPoem: "暴风雨中的海燕啊，你的翅膀每一次拍击都是对绝望的嘲笑。——高尔基",
-            westernPhilosophy: "焦虑是自由的眩晕，当你站在无尽可能面前，它在提醒你拥有选择的权利。——克尔凯郭尔",
-            healingMessage: "你现在的焦虑，是因为你太想做好了。放轻松，你的能力配得上你的野心，允许自己慢慢来。",
-            imagePrompt: "bold ink painting, a tiny sailboat navigating vast rolling ocean waves towards a bright horizon"
+            philosophy: "焦虑往往说明，你正在认真对待自己的人生。——荣格",
+            westernPoem: "暴风中的海燕，依旧向着更辽阔的海面飞去。——高尔基",
+            westernPhilosophy: "焦虑是自由的眩晕，因为你终于意识到自己拥有选择。——克尔凯郭尔",
+            healingMessage: "你之所以会害怕，并不是因为你软弱。\n而是因为你真的很在乎未来，很想把事情做好。\n慢一点没关系，你不需要逼自己立刻完美。",
+            imagePrompt: "Dynamic ink wash seascape, a tiny sailboat gracefully navigating amidst towering, powerful waves, with a bright, hopeful horizon breaking through dramatic storm clouds, executed with bold, yet elegant brushstrokes."
         },
+
         {
-            poem: "结庐在人境，而无车马喧。问君何能尔？心远地自偏。——陶渊明",
-            philosophy: "给内心世界建起一道屏障，在这里，所有的喧嚣与催促都无法侵入。——心屿",
-            westernPoem: "即使身处喧嚣的闹市，我也在灵魂深处保留了一座无声的花园。——里尔克",
-            westernPhilosophy: "你不需要去深山野林寻找安宁，你内心的深处就有一片无人能够打扰的净土。——马可·奥勒留",
-            healingMessage: "关掉手机，闭上双眼。给内心世界建起一道屏障，在这里，所有的喧嚣与催促都无法侵入。",
-            imagePrompt: "minimalist vector art, a small green plant growing quietly in a smooth white ceramic pot, plain background"
+            poem: "结庐在人境，而无车马喧。——陶渊明",
+            philosophy: "真正的安宁，并不在远离世界，而在内心终于停止喧闹。——马可·奥勒留",
+            westernPoem: "即使身处拥挤城市，我仍在心里保留一座安静花园。——里尔克",
+            westernPhilosophy: "你无法阻止世界嘈杂，但可以决定什么进入你的内心。——爱比克泰德",
+            healingMessage: "先把外面的声音关小一点吧。\n不用回应所有消息，不用照顾所有期待。\n你也有资格，为自己保留一小块安静的空间。",
+            imagePrompt: "Minimalist zen illustration, a small, vibrant green plant gracefully placed in a pristine white ceramic pot, set against a clean, soft background, evoking quiet sanctuary."
         },
+
         {
             poem: "水流心不竞，云在意俱迟。——杜甫",
-            philosophy: "学学水流和云朵吧。不与乱石争高下，不与狂风竞速度。慢下来，事情会找到它自己的出路。——闲心",
-            westernPoem: "云朵缓慢地在蓝天写字，溪水静静地在岩石间流淌。——济慈",
-            westernPhilosophy: "顺其自然吧，水到渠成，有些结只有在你不去解它的时候，自己才会松开。——老子",
-            healingMessage: "学学水流和云朵吧。不与乱石争高下，不与狂风竞速度。慢下来，事情会找到它自己的出路。",
-            imagePrompt: "traditional landscape, lazy clouds flowing slowly around smooth stone cliffs, green moss"
+            philosophy: "自然界从不慌张，但万物依旧按时生长。——老子",
+            westernPoem: "云朵缓慢穿过天空，溪流安静绕过岩石。——济慈",
+            westernPhilosophy: "有些问题，并不是靠更用力思考才能解决。——阿兰·德波顿",
+            healingMessage: "你不用什么事都立刻想明白。\n有时候，答案会在你终于不再拼命抓住它的时候，慢慢浮现出来。",
+            imagePrompt: "Soft watercolor landscape, slow, gentle clouds drifting around majestic stone cliffs, with vibrant green moss clinging to rocks, creating a peaceful mountain scene, full of quiet resilience."
         },
+
         {
             poem: "野径云俱黑，江船火独明。——杜甫",
-            philosophy: "前路一片漆黑让你害怕吗？看看那只江船，它也只有一盏微弱的渔灯，但它依然能安稳度夜。——知己",
-            westernPoem: "在墨黑的风暴中，远方的灯塔闪烁着最坚定微弱的光芒。——拜伦",
-            westernPhilosophy: "别在黑暗中试图看清一切，只管照亮你脚下的那一步。——心理学语录",
-            healingMessage: "前路一片漆黑让你害怕吗？看看那只江船，它也只有一盏微弱的渔灯，但它依然能安稳度夜。",
-            imagePrompt: "ink painting, dark river at night under heavy storm clouds, a single glowing oil lamp on a tiny boat"
+            philosophy: "真正的勇敢，并不是不害怕，而是在害怕时依然继续前行。——曼德拉",
+            westernPoem: "漆黑风暴里的灯塔，依旧向海面发出微弱光芒。——拜伦",
+            westernPhilosophy: "别试图一次看清整条路，先照亮脚下这一步就够了。——心理学语录",
+            healingMessage: "你现在不用弄清人生全部方向。\n很多时候，人只是靠着眼前这一点点微光，慢慢走过最黑的夜晚。",
+            imagePrompt: "Traditional ink wash painting, a dark river flowing under heavy, ominous storm clouds, contrasted by a solitary lantern boat glowing with warm, soft light, symbolizing hope in darkness."
         },
+
         {
             poem: "溪花与禅意，相对亦忘言。——刘长卿",
-            philosophy: "去看看路边的野花吧，看它是怎么静静盛开的。它不为明天发愁，只为当下这一缕微风展颜。——心屿",
-            westernPoem: "我凝视着一朵无名的小花，它的静默比任何雄辩都更有力量。——里尔克",
-            westernPhilosophy: "专注于微小的事物，去剥一粒橘子，或者抚摸一朵花，焦虑就无处藏身。——阿兰",
-            healingMessage: "去看看路边的野花吧，看它是怎么静静盛开的。它不为明天发愁，只为当下这一缕微风展颜。",
-            imagePrompt: "macro photograph style, single wild violet flower growing out of a rock crack, gentle sunbeams"
+            philosophy: "专注于微小事物，是人重新回到现实的一种方式。——正念心理学",
+            westernPoem: "一朵无名小花，在风里轻轻摇晃，却毫不慌张。——里尔克",
+            westernPhilosophy: "当注意力回到当下，焦虑就会暂时失去力量。——乔·卡巴金",
+            healingMessage: "别一直困在脑海里的那些声音了。\n去喝口温水，去看看窗外的树，或者安静摸一摸阳光。\n你的身体也需要被慢慢带回现实。",
+            imagePrompt: "Exquisite fine brushwork painting, a small, delicate wildflower gently sprouting from a rock crack, bathed in soft sunlight, its delicate petals swaying slightly, embodying serene botanical art."
         },
+
         {
             poem: "众鸟高飞尽，孤云独去闲。——李白",
-            philosophy: "把肩膀下沉，放松摆脱那些无谓的期待，像孤云一样由它去吧。——心屿",
-            westernPoem: "白鸽消失在白昼的尽头，天空中只留下一抹淡淡的白云。——波德莱尔",
-            westernPhilosophy: "让世界自行运转吧，那些你以为天塌下来的事，最终都会随风而去。——斯多葛学派",
-            healingMessage: "把肩膀下沉，放松摆脱那些无谓的期待，像孤云一样由它去吧。",
-            imagePrompt: "minimalist zen composition, wide white sky, a single wisp of soft grey cloud drifting slowly"
+            philosophy: "放下那些无法掌控的事情，人才能真正松开自己。——斯多葛哲学",
+            westernPoem: "白鸽消失在天际，只剩一朵白云缓慢漂浮。——波德莱尔",
+            westernPhilosophy: "很多你以为过不去的事，最终都会像云一样散开。——加缪",
+            healingMessage: "你真的不需要把所有事情都扛在自己肩上。\n有些压力，本来就不属于你。\n试着松开一点，你已经够努力了。",
+            imagePrompt: "Minimalist ink wash painting, a vast, serene white sky with a single, softly drifting cloud, rendered in a zen composition with a gentle grey palette, evoking lightness and release."
         },
+
         {
             poem: "风力渐摧无叶树，月光先照不眠人。——罗隐",
-            philosophy: "睡不着也没关系，不睡也不等于失败。静静地躺着，感受床对身体的支撑，这也是一种休息。——心理学",
-            westernPoem: "黑夜像一匹黑色的绸缎包裹着我，不眠的星星在上方闪烁。——席勒",
-            westernPhilosophy: "不眠的夜晚，是灵魂在进行自我修护。别挣扎，顺从这片静谧。——莱纳·玛利亚·里尔克",
-            healingMessage: "睡不着也没关系，不睡也不等于失败。静静地躺着，感受床对身体的支撑，这也是一种休息。",
-            imagePrompt: "lofi room illustration, soft moonlight flowing into the window, shadow of tree branches on the wall"
+            philosophy: "睡不着的夜晚，并不意味着你失败了。——存在主义心理学",
+            westernPoem: "夜色像深蓝绸缎覆盖世界，不眠的星星仍在闪烁。——席勒",
+            westernPhilosophy: "焦虑的夜晚，往往只是内心在努力修复自己。——荣格",
+            healingMessage: "如果今晚还是睡不着，也别一直责怪自己。\n闭上眼安静躺着，感受床铺托住身体。\n哪怕只是这样，也已经算是在慢慢休息了。",
+            imagePrompt: "Elegant ink wash night interior, pale moonlight gently streaming through a traditional lattice window, casting soft, intricate tree branch shadows on a pristine white wall, in quiet indigo tones, conveying peaceful contemplation."
         },
+
         {
             poem: "春潮带雨晚来急，野渡无人舟自横。——韦应物",
-            philosophy: "外界的压力像春潮般急迫，但你大可不必迎战。做一叶‘野渡无人舟’，随缘自横，也是一种智慧。——庄子",
-            westernPoem: "潮水拍打着空旷的沙滩，一只木船在轻波中漫无目的地摇晃。——叶芝",
-            westernPhilosophy: "当被焦虑的洪流席卷时，不如做一只横在渡口的空舟，任由潮水拍打，我不随波逐流。——庄子",
-            healingMessage: "外界的压力像春潮般急迫，但你大可不必迎战。做一叶‘野渡无人舟’，随缘自横，也是一种智慧。",
-            imagePrompt: "exquisite ink wash, an empty wooden boat floating sideways near a quiet grassy bank in the rain"
+            philosophy: "有时候，不迎战世界，也是一种智慧。——庄子",
+            westernPoem: "潮水不断拍打岸边，小船在风雨中轻轻摇晃。——叶芝",
+            westernPhilosophy: "当洪流无法阻挡时，人能做的，是先稳住自己的内心。——马可·奥勒留",
+            healingMessage: "外界的节奏越来越快，并不代表你也必须拼命奔跑。\n如果真的累了，就暂时停靠一下。\n没有人规定，你必须永远紧绷着生活。",
+            imagePrompt: "Poetic ink wash composition, an empty wooden boat gently tethered beside a grassy riverbank during a soft rain, enveloped in delicate mist, evoking quiet resilience and calm acceptance."
         }
+
     ],
 
-    // ── 5. 迷茫 (lost) ──────────────────────────────────────────
     lost: [
+
         {
             poem: "山重水复疑无路，柳暗花明又一村。——陆游",
-            philosophy: "暂时的迷失并不是失败，它是在为你筛选真正想要的终点。摸黑走的每一步，都算数。——心屿",
-            westernPoem: "林子里有两条路，我选择了解人迹罕至的那一条。——罗伯特·弗罗斯特",
-            westernPhilosophy: "迷茫是觉醒的前奏。当感不知道该去哪时，说明旧的道路已不再适合你。——黑格尔",
-            healingMessage: "暂时的迷失并不是失败，它是在为你筛选真正想要的终点。摸黑走的每一步，都算数。",
-            imagePrompt: "mysterious mountain path, golden light breaking through the dense forest mist, light rays"
+            philosophy: "迷茫不是错误，而是旧方向失效后的一种自然空白期。——存在主义哲学",
+            westernPoem: "我在森林里遇见两条路，而我选择了人迹更少的那一条。——罗伯特·弗罗斯特",
+            westernPhilosophy: "当一个人不知道要去哪里时，往往意味着旧的意义系统正在松动。——维克多·弗兰克尔",
+            healingMessage: "你现在的不确定，并不代表你走错了路。\n很多人生阶段都会有一段看不清方向的时期。\n慢一点没关系，你只是在重新整理自己的人生地图。",
+            imagePrompt: "Classical landscape painting, a misty mountain path gently disappearing into soft fog, with ethereal golden light filtering through an ancient, layered forest canopy, evoking discovery and hope."
         },
+
         {
             poem: "欲穷千里目，更上一层楼。——王之涣",
-            philosophy: "如果还没看清未来的大路，就先低头照顾好当下的脚步。走好眼前的路，大路自然会出现。——知己",
-            westernPoem: "只有攀登到陡峭的峰顶，你才能俯瞰那条延伸至天际的道路。——拜伦",
-            westernPhilosophy: "一个人如果不知道他要驶向哪个码头，任何风都不会是顺风。——塞内卡",
-            healingMessage: "如果还没看清未来的大路，就先低头照顾好当下的脚步。走好眼前的路，大路自然会出现。",
-            imagePrompt: "monochrome sketch, a winding mountain path disappearing into thick mist, rocky cliffs, minimalist lines"
+            philosophy: "有时候看不清，不是因为你不够努力，而是站得还不够高。——认知心理学",
+            westernPoem: "登上塔顶之后，世界突然展开成一片无尽的平原。——叶芝",
+            westernPhilosophy: "视角决定意义，而不是事实本身。——尼采",
+            healingMessage: "你不需要立刻找到答案。\n有时候只是视角还没打开。\n给自己一点时间，你会慢慢看到更完整的图景。",
+            imagePrompt: "Majestic traditional ink wash landscape, a solitary figure gracefully standing atop a mountain peak, gazing over a vast, ethereal sea of clouds, bathed in a soft sunrise glow, creating a grand, panoramic scroll with deep meaning."
         },
+
         {
             poem: "弃我去者，昨日之日不可留。——李白",
-            philosophy: "不用急着定义自己的一生。你是一条流动的河，在不断转弯中，才会找到最舒服的河道。——哲思",
-            westernPoem: "流水不会回头，正如昨日的太阳不会在今天升起。——雪莱",
-            westernPhilosophy: "生命的意义不在于最终的目的地，而在于寻找它的那个迷茫的过程。——弗兰克尔",
-            healingMessage: "不用急着定义自己的一生。你是一条流动的河，在不断转弯中，才会找到最舒服的河道。",
-            imagePrompt: "fluid abstract art, river flowing through rocky terrain, soft neutral tones, marble texture"
+            philosophy: "人生不是寻找固定答案，而是在不断变化中重新定义自己。——加缪",
+            westernPoem: "昨日的河流不会再次流经同一块石头。——赫拉克利特",
+            westernPhilosophy: "成长意味着不断放弃旧的自我定义。——荣格",
+            healingMessage: "你不需要急着变得确定。\n很多你以为必须坚持的身份，其实正在慢慢过期。\n允许自己变动，本身就是一种成熟。",
+            imagePrompt: "Abstract watercolor painting, a flowing, serene river gently winding through subtly changing landscapes, rendered with soft transitions and delicate color blending, evoking natural evolution."
         },
+
         {
             poem: "独上高楼，望尽天涯路。——晏殊",
-            philosophy: "站在高处虽然寒冷而迷茫，但它也给了你最广阔的视野。倾听内心的直觉，它知道路在哪里。——知己",
-            westernPoem: "我站在古老的石塔上，前方是漫无边际的原野与雾霭。——叶芝",
-            westernPhilosophy: "在迷茫的荒野中，内心的指南针比外在的地图更重要。——亚伯拉罕·马斯洛",
-            healingMessage: "站在高处虽然寒冷而迷茫，但它也给了你最广阔的视野。倾听内心的直觉，它知道路在哪里。",
-            imagePrompt: "chinese dynamic wash, a small pagoda silhouette on a mountain ridge looking over a vast cloud sea"
+            philosophy: "迷茫往往来自看得太远，却还没走过当下这一段路。——心理学认知理论",
+            westernPoem: "我站在高塔上，看见无尽延伸的道路与雾霭。——叶芝",
+            westernPhilosophy: "人需要一个内在的指南针，而不是一张完整地图。——马斯洛",
+            healingMessage: "你现在的迷茫，很可能只是因为你看得太远了。\n先回到眼前这一步，把今天过好一点点就够了。\n方向会在行动中慢慢清晰。",
+            imagePrompt: "Minimal ink wash painting, a solitary pagoda gracefully perched on a mountain ridge, overlooking a vast, serene cloud sea, with a distant horizon softly fading into mist, evoking contemplation."
         },
+
         {
             poem: "明月出天山，苍茫云海间。——李白",
-            philos茫: "苍茫的云海会遮住地面的路线，但天上的月亮永远在那里。抬头看，总有光在引导你。——知己",
-            westernPoem: "浓雾遮蔽了大地，但头顶的北极星依然射出冷冽的光芒。——柯勒律治",
-            westernPhilosophy: "当你感到迷茫时，不妨看看星空，在浩瀚的宇宙尺度下，迷茫也只是一颗微小的尘埃。——卡尔·萨根",
-            healingMessage: "苍茫的云海会遮住地面的路线，但天上的月亮永远在那里。抬头看，总有光在引导你。",
-            imagePrompt: "oriental ink landscape, massive dark mountain peaks emerging from soft white waves of cloud sea, bright moon"
+            philosophy: "在不确定中仰望，比在混乱中挣扎更接近答案。——卡尔·萨根",
+            westernPoem: "星光穿过雾气，在沉默宇宙中指引微弱方向。——柯勒律治",
+            westernPhilosophy: "宇宙尺度下，人类的迷茫只是短暂的波动。——科学哲学",
+            healingMessage: "现在的模糊感并不危险。\n就像云遮住了路，但天空一直都在。\n你只需要慢慢走，光会在合适的时候出现。",
+            imagePrompt: "Vast, ethereal cloud sea bathed in soft moonlight, with majestic mountain silhouettes gently emerging, creating a cosmic, dreamy atmosphere of quiet guidance."
         },
+
         {
-            poem: "林深时见鹿，海蓝时见鲸。——李白",
-            philosophy: "不要害怕迷雾。在林子最深处，才会遇见迷人的鹿；在最深的迷茫里，也孕育着最美的转机。——心屿",
-            westernPoem: "穿过重重迷雾，森林深处有一只白鹿正踏着溪水而来。——济慈",
-            westernPhilosophy: "答案不会凭空出现，它隐藏在你每一个勇敢探索的日常细节里。——阿尔贝·加缪",
-            healingMessage: "不要害怕迷雾。在林子最深处，才会遇见迷人的鹿；在最深的迷茫里，也孕育着最美的转机。",
-            imagePrompt: "surreal watercolor, a glowing magical stag standing in a dense, foggy forest, sun rays filtering through"
+            poem: "林深时见鹿，海蓝时见鲸。——常见意境诗（意象化古风）",
+            philosophy: "很多答案只会在你真正深入生活之后才会出现。——存在主义心理学",
+            westernPoem: "在森林最深处，我看见一只白鹿静静穿过光影。——济慈意象风格",
+            westernPhilosophy: "意义不是被找到的，而是在行动中逐渐生成的。——加缪",
+            healingMessage: "你现在的不确定，并不是停滞。\n而是你正在走进一个更深的阶段。\n很多答案，要等你继续往前走才会出现。",
+            imagePrompt: "Dreamlike ink wash forest, a luminous white deer softly appearing amidst ancient trees, with gentle golden light filtering through a misty canopy, creating an ethereal and still scene of discovery."
         },
+
         {
-            poem: "行到终点处，方知起步难。——佚名",
-            philosophy: "现在的混乱和停滞，是你人生剧本在换场。别着急，耐心等一等，大幕会再次拉开的。——心屿",
-            westernPoem: "在乐章的休止符里，正孕育着下一个高潮的和弦。——贝多芬",
-            westernPhilosophy: "允许自己不知道，允许自己混乱，这是万物生长的必要阶段。——心理学语录",
-            healingMessage: "现在的混乱和停滞，是你人生剧本在换场。别着急，耐心等一等，大幕会再次拉开的。",
-            imagePrompt: "minimalist photography style, a blank white gallery wall with a single frame containing warm yellow light"
+            poem: "行到水穷处，坐看云起时。——王维",
+            philosophy: "当路径消失时，停下来本身就是一种智慧。——禅宗思想",
+            westernPoem: "在道路尽头，我选择坐下，看天空慢慢变化。——里尔克",
+            westernPhilosophy: "停止强迫推进，是重新获得方向感的开始。——正念心理学",
+            healingMessage: "如果你现在觉得走不动了，也没关系。\n可以先停下来。\n不是所有停顿都是失败，有些停顿是在帮你重新呼吸。",
+            imagePrompt: "Serene zen ink wash painting, a calm river gently ending in soft mist, a figure peacefully sitting by the water's edge, watching delicate clouds gracefully rising, conveying profound peace and acceptance."
         },
+
         {
             poem: "江上往来人，但爱鲈鱼美。君看一叶舟，出没风波里。——范仲淹",
-            philosophy: "在生活的风浪里出没是常态，迷失方向也是常态。只要船还在，你总能重新扬帆起航。——哲思",
-            westernPoem: "在滔天的巨浪中，一叶扁舟时隐时现，它坚守着唯一的方向。——拜伦",
-            westernPhilosophy: "人们只看到成功的甜美，而忽视了在风波中迷失并重新找回方向的伟大。——费尔南多·佩索阿",
-            healingMessage: "在生活的风浪里出没是常态，迷失方向也是常态。只要船还在，你总能重新扬帆起航。",
-            imagePrompt: "dramatic ink drawing, an empty small wooden boat tossing on swirling waves under dark stormy clouds"
+            philosophy: "人生大多数时候都是在不稳定中寻找稳定感。——心理学系统理论",
+            westernPoem: "小船在巨浪中忽隐忽现，却始终没有失去方向的可能。——拜伦",
+            westernPhilosophy: "不确定性是人类生存的常态，而非例外。——贝克尔",
+            healingMessage: "你现在的摇摆感，并不奇怪。\n很多人都是在风浪里学会判断方向的。\n只要你还在前行，就已经比你想象的更稳。",
+            imagePrompt: "Dynamic ink painting, a small, resilient wooden boat gracefully navigating a turbulent sea, under dramatic clouds, rendered in a style that emphasizes strong motion contrast, yet with a sense of enduring forward movement."
         },
+
         {
             poem: "落花人独立，微雨燕双飞。——晏几道",
-            philosophy: "在微雨中静静站立一会儿吧。不需要做出决定，不需要向谁交代，只是跟当下的自己待在一起。——心屿",
-            westernPoem: "春雨无声地洒落在肩头，我与漫天落花一同默哀。——魏尔伦",
-            westernPhilosophy: "孤独和迷茫，是灵魂被尘世打扰太久后，发出的自我保护信号。——卡尔·荣格",
-            healingMessage: "在微雨中静静站立一会儿吧。不需要做出决定，不需要向谁交代，只是跟当下的自己待在一起。",
-            imagePrompt: "elegant print, a single flowering branch in the spring drizzle, two birds flying in distance"
+            philosophy: "迷茫有时候只是内心在整理过多未完成的情绪。——荣格心理学",
+            westernPoem: "雨落在春天的街道上，我独自站立，听见世界的呼吸。——魏尔伦",
+            westernPhilosophy: "人在不确定时，最需要的是与自己重新建立连接。——人本主义心理学",
+            healingMessage: "你现在的混乱感，不是因为你不够好。\n只是你心里装了太多事情，还没来得及整理。\n慢慢来，一件一件放下，你会轻一点。",
+            imagePrompt: "Poetic watercolor scene, soft spring rain gently falling on a quiet courtyard, a lone figure standing peacefully under the delicate drizzle, with swallows gracefully flying in pairs, evoking thoughtful solitude."
         },
+
         {
             poem: "昨夜西风凋碧树，独上高楼，望尽天涯路。——晏殊",
-            philosophy: "西风吹落了旧叶子，也吹散了遮眼的花草。现在的你，眼界最干净，最适合重新规划人生的天涯路。——知己",
-            westernPoem: "秋风扫落了满树枯黄，大树终于展露出它最真实的骨骼。——里尔克",
-            westernPhilosophy: "如果前路不明，就去探寻内心那条未竟的路。——弗里德里希·尼采",
-            healingMessage: "西风吹落了旧叶子，也吹散了遮眼的花草。现在的你，眼界最干净，最适合重新规划人生的天涯路。",
-            imagePrompt: "zen ink wash landscape, winter bare branches pointing to a clear starry night sky, high contrast"
+            philosophy: "看似空白的阶段，其实是旧结构正在崩塌重建。——发展心理学",
+            westernPoem: "秋风吹尽叶子，大地显露出最真实的骨架。——里尔克",
+            westernPhilosophy: "当一切旧意义消失时，新的意义才有可能出现。——尼采",
+            healingMessage: "你现在的空和不确定，并不是坏事。\n它可能只是旧的方向正在慢慢退场。\n不用急着填满它，空出来的地方，会长出新的东西。",
+            imagePrompt: "Minimal ink wash landscape, bare winter branches delicately silhouetted against a softly starry sky, creating a cold, quiet, yet profoundly beautiful atmosphere of transition."
         }
+
     ],
 
-    // ── 6. 渴望 (longing) ──────────────────────────────────────────
     longing: [
+
         {
             poem: "玲珑骰子安红豆，入骨相思知不知。——温庭筠",
-            philosophy: "所有的思念、向往和心碎，都是因为你对生命依然怀揣着最热烈的希望。别害怕去渴望。——知己",
-            westernPoem: "我将我的爱人深深刻入骨髓，如同将一颗种子埋入春天的土地。——莎士比亚",
-            westernPhilosophy: "爱是渴望在另一个人身上，甚至是在整个世界中，找到自己缺失的那部分。——柏拉图",
-            healingMessage: "所有的思念、向往和心碎，都是因为你对生命依然怀揣着最热烈的希望。别害怕去渴望。",
-            imagePrompt: "romantic ink wash, bright red autumn maple leaves scattered on water surface, quiet ripple circles"
+            philosophy: "渴望并不是缺陷，而是生命对“更深连接”的本能召唤。——存在主义心理学",
+            westernPoem: "我将爱人刻入骨髓，如同种子埋入春天的土地，等待发芽。——莎士比亚意象化改写",
+            westernPhilosophy: "爱，是灵魂在他者身上寻找自身缺失部分的冲动。——柏拉图",
+            healingMessage: "你现在的渴望，并不是空缺，而是一种仍然鲜活的生命力。\n说明你依然相信世界值得期待，也依然愿意去靠近美好的人和事。\n慢一点没关系，它会在合适的时候回应你。",
+            imagePrompt: "Romantic ink wash painting, vibrant red maple leaves gently floating on calm, reflective water, with soft ripples, conveying a deep, tender emotional atmosphere and enduring connection."
         },
-        {
-            poem: "金风玉露一相逢，便胜却人间无数。——秦观",
-            philosophy: "去相信那些美好的可能，它们正在时空的另一头向你奔跑而来。保持期待，是最好的引力。——心屿",
-            westernPoem: "当彗星与地球在夜空相遇，那一瞬间的光芒便胜过了漫长的黑夜。——雪莱",
-            westernPhilosophy: "渴望是尚未显现的现实，它是一个正在向你走来的未来。——约翰·沃尔夫冈·冯·歌德",
-            healingMessage: "去相信那些美好的可能，它们正在时空的另一头向你奔跑而来。保持期待，是最好的引力。",
-            imagePrompt: "magical realistic painting, two silver birds flying towards a giant glowing moon, pink fluffy clouds"
-        },
+
         {
             poem: "曾经沧海难为水，除却巫山不是云。——元稹",
-            philosophy: "你经历过极致的美好，所以如今的等待和挑剔都显得有意义。保留那份纯粹，不要妥协。——知己",
-            westernPoem: "看过了希腊的海与威尼斯的落日，我便对这世上平庸的景致不再心动。——拜伦",
-            westernPhilosophy: "渴望是灵魂的指南针，哪怕它指出的方向布满荆棘，也胜过无方向的徘徊。——弗里德里希·尼采",
-            healingMessage: "你经历过极致的美好，所以如今的等待和挑剔都显得有意义。保留那份纯粹，不要妥协。",
-            imagePrompt: "abstract watercolor painting, dynamic blue river patterns mixing with golden sand particles"
-        },
-        {
-            poem: "春蚕到死丝方尽，蜡炬成灰泪始干。——李商隐",
-            philosophy: "哪怕渴望会带来痛楚，那也是你生命鲜活流淌的证明。尽情去投入，去爱，去追求吧。——哲思",
-            westernPoem: "我愿化作烛火在暗夜里燃烧，直到泪水凝固成灰烬。——波德莱尔",
-            westernPhilosophy: "热烈的渴望本身就是一种燃烧，它虽然消耗我们，但也照亮了人生的黑夜。——存在主义",
-            healingMessage: "哪怕渴望会带来痛楚，那也是你生命鲜活流淌的证明。尽情去投入，去爱，去追求吧。",
-            imagePrompt: "impressionistic candlelight scene, warm glowing flame of a single wax candle casting dynamic shadows"
+            philosophy: "深刻体验过美好之后，人会自然变得更难将就。——审美心理学",
+            westernPoem: "看过希腊的海与威尼斯的光，我便不再为平庸风景心动。——拜伦意象改写",
+            westernPhilosophy: "渴望不是匮乏，而是记忆对更高体验的回声。——尼采",
+            healingMessage: "你现在的挑剔与不将就，不是冷漠，而是你真的曾经认真感受过美好。\n不要急着降低期待，那些你真正想要的东西，值得你慢慢等待。",
+            imagePrompt: "Abstract watercolor, a serene river gracefully blending into a golden light horizon, rendered with emotional depth and soft diffusion, symbolizing profound and cherished experiences."
         },
         {
             poem: "身无彩凤双飞翼，心有灵犀一点通。——李商隐",
-            philosophy: "哪怕此刻相隔万水千山，只要心存那份笃定与默契，你们的灵魂早已在云端相拥。——知己",
-            westernPoem: "有一根无形的金线，连接着你我相隔万水千山的心房。——夏洛蒂·勃朗特",
-            westernPhilosophy: "真正的连接不需要言语和身体的靠近，灵魂的同频能跨越最遥远的距离。——卡尔·罗杰斯",
-            healingMessage: "哪怕此刻相隔万水千山，只要心存那份笃定与默契，你们的灵魂早已在云端相拥。",
-            imagePrompt: "dreamy digital painting, two glowing golden threads connecting across a deep starry universe"
+            philosophy: "真正的连接，不依赖距离，而依赖心的同频。——人本主义心理学",
+            westernPoem: "有一条看不见的金线，将相隔万里的心轻轻连接。——勃朗特意象化表达",
+            westernPhilosophy: "灵魂之间的共鸣，超越语言与空间的限制。——罗杰斯",
+            healingMessage: "哪怕现在你们相隔很远，你心里的那份感觉并不是单向的。\n真正重要的连接，从来不会因为距离而消失，只是暂时换了一种存在方式。",
+            imagePrompt: "Classical ink painting, a moonlit mountain valley, with two birds gracefully soaring in the sky, symbolizing a spiritual connection that transcends distance."
         },
+
         {
             poem: "月上柳梢头，人约黄昏后。——欧阳修",
-            philosophy: "黄昏时分的微风，是属于等待者的序曲。你所期待的相遇，会在最温柔的夜色里如约而至。——心屿",
-            westernPoem: "我们相约在黄昏后的椴树下，那时新月正静静爬上梢头。——海涅",
-            westernPhilosophy: "对相聚的期盼，让漫长无聊的等待时间也变得像蜜一样甜。——罗曼·罗兰",
-            healingMessage: "黄昏时分的微风，是属于等待者的序曲。你所期待的相遇，会在最温柔的夜色里如约而至。",
-            imagePrompt: "classic Chinese watercolor, glowing round lanterns hanging on willow branches at twilight, soft shadows"
+            philosophy: "期待本身，就是一种让时间变得柔软的能力。——时间心理学",
+            westernPoem: "我们在黄昏的树下等待，月光慢慢升起，像一个未完成的约定。——海涅意象风格",
+            westernPhilosophy: "等待之所以甜，是因为它让未来提前进入了现在。——柏格森时间观",
+            healingMessage: "你现在心里的期待，其实正在悄悄改变你的每一天。\n哪怕还没有发生，它已经在你生活里留下温柔的痕迹。\n请不要急，它会在合适的时间出现。",
+            imagePrompt: "Romantic Chinese aesthetic, twilight willow branches adorned with gently glowing lanterns, under a soft golden light from the rising moon, evoking a sense of tender anticipation."
         },
+
         {
             poem: "红豆生南国，春来发几枝。——王维",
-            philosophy: "在心里种下一颗红豆吧。在这个春天里，让它发芽，去期待下一次沉甸甸的相见。——闲心",
-            westernPoem: "南方的土地长出了红色的相思豆，那是春天送给有情人的诗章。——雪莱",
-            westernPhilosophy: "心中长存思念的人，生命永远不会真正荒芜。——木心",
-            healingMessage: "在心里种下一颗红豆吧。在这个春天里，让它发芽，去期待下一次沉甸甸的相见。",
-            imagePrompt: "traditional chinese botanical art, red seeds growing on delicate green branches, plain rice paper texture"
+            philosophy: "思念并不会消耗你，它只是让你更清楚自己在乎什么。——情感心理学",
+            westernPoem: "南方的种子在心里发芽，静静等待春天的回声。——雪莱意象化表达",
+            westernPhilosophy: "渴望是一种持续生长的情感，而非短暂的缺口。——荣格",
+            healingMessage: "你心里的思念，并不会把你变得脆弱。\n相反，它说明你仍然有能力深深地爱与期待。\n这种能力，本身就很珍贵。",
+            imagePrompt: "Delicate botanical illustration, vibrant red seeds gently sprouting on a green branch, rendered with a soft rice paper texture, symbolizing enduring growth and affection."
         },
+
         {
             poem: "海内存知己，天涯若比邻。——王勃",
-            philosophy: "在辽阔的人间，你绝对不是孤军奋战。天涯海角，那个懂你的人正在与你同频共振。——知己",
-            westernPoem: "虽然我们分处在地球的两端，但月光总能将我们的目光重叠。——济慈",
-            westernPhilosophy: "无论多么孤立无援，世界上总有一个角落，有人正做着与你相同的梦。——心理学语录",
-            healingMessage: "在辽阔的人间，你绝对不是孤军奋战。天涯海角，那个懂你的人正在与你同频共振。",
-            imagePrompt: "modern minimalist graphic, two isolated light towers on different cliffs flashing beams that cross in night"
+            philosophy: "真正的关系不会被空间稀释，只会在时间中变得更清晰。——关系心理学",
+            westernPoem: "即使隔着半个地球，月光仍然同时照在我们身上。——济慈意象改写",
+            westernPhilosophy: "人与人的连接，在心理层面上往往比物理距离更真实。——卡尔·罗杰斯",
+            healingMessage: "你并不是孤单地在等待某个人或某个回应。\n在你看不见的地方，那份连接依然以某种方式存在着。\n它可能比你想象得更稳定。",
+            imagePrompt: "Traditional watercolor, two distant mountain pavilions under the same radiant full moon, with a gentle breeze carrying scattered, symbolic letters, rendered in warm, golden tones, evoking a profound, unseen connection."
         },
+
         {
             poem: "青青子衿，悠悠我心。但为君故，沉吟至今。——曹操",
-            philosophy: "你那份沉甸甸的期待与执着，终会被时间听到。不要收回伸出的双手，光正向你照来。——心屿",
-            westernPoem: "你的名字是我唇齿间反复吟诵的诗句，直到夜色彻底降临。——叶芝",
-            westernPhilosophy: "所有的寻找都是双向的，你在寻找归宿，归宿也在呼唤你。——赫尔曼·黑塞",
-            healingMessage: "你那份沉甸甸的期待与执着，终会被时间听到。不要收回伸出的双手，光正向你照来。",
-            imagePrompt: "delicate pencil sketch with watercolor hints, a path winding through green wheat fields under high sky"
+            philosophy: "深层渴望往往意味着，你正在接近真正重要的东西。——存在主义哲学",
+            westernPoem: "你的名字在我心中反复回响，直到夜色完全沉默。——叶芝意象化表达",
+            westernPhilosophy: "所有强烈的向往，本质上都是自我完整性的召唤。——弗兰克尔",
+            healingMessage: "你现在的执着和反复思念，并不是困住你。\n它只是说明，有些东西在你生命里真的很重要。\n不用急着放下，也不用急着解决，让它自然流动。",
+            imagePrompt: "Soft pencil sketch with delicate watercolor hints, a serene wheat field path under a vast, open sky, conveying emotional quietness and deep contemplation."
         },
+
         {
-            poem: "平生不会相思，才会相思，便害相思。——徐再思",
-            philosophy: "相思和渴望是甜美的毒药，也是治愈麻木的良药。享受这纯粹的情感波澜，它是人生的恩赐。——闲心",
-            westernPoem: "在遇见你之前，我从不知道等待是如此磨人的甜蜜。——普希金",
-            westernPhilosophy: "当你开始渴望某个人或某件事，说明你的生命能量正在重新苏醒。——卡尔·荣格",
-            healingMessage: "相思 and 渴望是甜美的毒药，也是治愈麻木的良药。享受这纯粹的情感波澜，它是人生的恩赐。",
-            imagePrompt: "fine art drawing, delicate cherry blossom petals caught in wind swirls, soft pink and grey palette"
+            poem: "春蚕到死丝方尽，蜡炬成灰泪始干。——李商隐",
+            philosophy: "强烈的渴望，有时会让人感到痛，但它也证明你活得真实而深刻。——存在主义心理学",
+            westernPoem: "我愿在黑夜中燃烧自己，只为照亮一次相遇的可能。——波德莱尔意象风格",
+            westernPhilosophy: "爱与渴望，本质上都是一种自我投注的生命形式。——尼采",
+            healingMessage: "你现在的投入和执着，也许让你有些疲惫。\n但这并不说明你做错了什么。\n只是你真的很认真地在感受人生，这本身就值得被温柔对待。",
+            imagePrompt: "Classical ink wash still life, a single candle softly burning in a dark, intimate room, casting a warm, flickering glow and gentle shadows on ancient walls, evoking profound dedication and quiet intensity."
+        },
+
+        {
+            poem: "金风玉露一相逢，便胜却人间无数。——秦观",
+            philosophy: "真正重要的相遇，从来不会因为时间迟到而失去意义。——时间哲学",
+            westernPoem: "当两道光在宇宙中交汇，哪怕只是一瞬，也足以改变永恒。——雪莱意象",
+            westernPhilosophy: "渴望不是缺口，而是未来正在靠近你的方式。——歌德",
+            healingMessage: "你心里的那份期待，其实正在慢慢形成它自己的轨道。\n它不一定立刻出现，但它也不会消失。\n请相信，你正在靠近它，它也在靠近你。",
+            imagePrompt: "Ethereal night sky, scattered, gentle stars, with two graceful birds soaring in the distance, and cozy, softly glowing cabins nestled on a serene mountain, overlooking calm, reflective water, conveying connection and hope."
         }
+
     ]
 };
