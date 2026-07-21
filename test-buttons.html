@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>按钮测试页面</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button {
+            padding: 10px 20px;
+            margin: 10px;
+            cursor: pointer;
+            font-size: 16px;
+        }
+        #output {
+            margin: 20px 0;
+            padding: 15px;
+            background: #f0f0f0;
+            border-radius: 5px;
+            min-height: 50px;
+        }
+    </style>
+</head>
+<body>
+    <h1>按钮功能测试</h1>
+
+    <h2>原始按钮</h2>
+    <button onclick="testFunction1()">测试按钮 1</button>
+    <button onclick="testFunction2()">测试按钮 2</button>
+
+    <h2>动态添加的函数</h2>
+    <button onclick="window.dynamicTest()">动态测试</button>
+
+    <div id="output"></div>
+
+    <script>
+        // 模拟 main.js 中的函数定义方式
+        function testFunction1() {
+            log('函数1被调用了！');
+        }
+
+        function testFunction2() {
+            log('函数2被调用了！');
+        }
+
+        // 附加到 window 对象
+        window.dynamicTest = function() {
+            log('动态函数被调用了！');
+        };
+
+        function log(msg) {
+            const output = document.getElementById('output');
+            output.innerHTML += msg + '<br>';
+            console.log(msg);
+        }
+
+        // 检查函数是否附加到 window
+        log('检查 window 对象：');
+        log('testFunction1: ' + (typeof window.testFunction1 === 'function' ? '存在' : '不存在'));
+        log('testFunction2: ' + (typeof window.testFunction2 === 'function' ? '存在' : '不存在'));
+        log('dynamicTest: ' + (typeof window.dynamicTest === 'function' ? '存在' : '不存在'));
+
+        // 测试 onclick
+        log('\nHTML onclick 测试：');
+    </script>
+</body>
+</html>

@@ -28,8 +28,6 @@ export const SYSTEM_PROMPT_CREATIVE = `你是一个深夜“疗愈亭”助手�
 3. 疗愈寄语 (healingMessage)：原创，温暖、克制、无说教、去鸡汤味。
 4. 图像描述 (imagePrompt)：英文，极简景物描述，绝无人物人影，画面平静安宁（禁止暴雨、巨浪、烈日）。`;
 
-export const SYSTEM_PROMPT_MUSIC = `你是一个专业的音乐疗愈策划师。请根据给定的心境和风格，为疗愈音乐生成一段英文描述（5-10个单词），包含风格、乐器和情感倾向，以便通过大模型生成对应的安抚音乐。不要有任何多余字句。`;
-
 // ──────────────────────────────────────────
 // 二、用户级提示词构建器 (User Prompts Builders)
 // ──────────────────────────────────────────
@@ -51,13 +49,6 @@ export function buildUserPrompt(mood, theme, style, seed, tone, dynasty, philSou
   "philosophy": "符合风格的哲思（格式：哲思——作者）",
   "imagePrompt": "包含 ${seed} 元素的英文极简平静景物描述词"
 }`;
-}
-
-export function buildMusicUserPrompt(mood, style) {
-    return `请生成疗愈音乐提示词：
-- 心境: ${mood}
-- 风格: ${style} (例如'oil'或'image')
-只输出一段简短英文提示词，例如: "slow ambient piano, peaceful morning light, emotional cello"`;
 }
 
 // ──────────────────────────────────────────

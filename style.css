@@ -78,6 +78,21 @@ h1 {
 }
 
 /* 心境选择区 */
+.mood-hint {
+    font-size: 0.85rem;
+    color: var(--text-sub);
+    text-align: center;
+    margin-bottom: 32px;
+    font-style: italic;
+    opacity: 0;
+    animation: fadeIn 1s 0.5s forwards;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(-5px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
 .mood-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
@@ -398,6 +413,26 @@ footer {
     transform: rotate(45deg) scale(1.1);
 }
 
+.login-btn {
+    position: absolute;
+    top: 24px;
+    left: 24px;
+    background: transparent;
+    border: 1px solid #ddd;
+    color: var(--text-sub);
+    font-size: 0.85rem;
+    padding: 6px 16px;
+    border-radius: 20px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    z-index: 10;
+    font-family: "PingFang SC", sans-serif;
+}
+.login-btn:hover {
+    border-color: #333;
+    color: #333;
+}
+
 .settings-form {
     display: flex;
     flex-direction: column;
@@ -446,6 +481,22 @@ footer {
 
 .btn-secondary:hover {
     background: #e5dfd4 !important;
+}
+
+/* Auth Forms */
+.auth-form {
+    display: flex;
+    flex-direction: column;
+}
+
+.auth-form a {
+    color: #667eea;
+    text-decoration: none;
+    transition: color 0.3s;
+}
+
+.auth-form a:hover {
+    color: #4a5568;
 }
 
 /* 响应式调整 */

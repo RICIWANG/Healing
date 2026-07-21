@@ -1,0 +1,75 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --foreground: #333;
+  --background: #fefefe;
+  --card: #ffffff;
+  --card-foreground: #333;
+  --border: #e5e7eb;
+  --input: #e5e7eb;
+  --ring: #a78bfa;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #f3e8ff;
+  --secondary-foreground: #4c1d95;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --muted: #f3f4f6;
+  --muted-foreground: #6b7280;
+  --accent: #f3e8ff;
+  --accent-foreground: #4c1d95;
+  --popover: #ffffff;
+  --popover-foreground: #333;
+  --radius: 0.5rem;
+}
+
+.dark {
+  --foreground: #f3f4f6;
+  --background: #0f172a;
+  --card: #1e293b;
+  --card-foreground: #f3f4f6;
+  --border: #334155;
+  --input: #334155;
+  --ring: #a78bfa;
+  --primary: #8b5cf6;
+  --primary-foreground: #ffffff;
+  --secondary: #4c1d95;
+  --secondary-foreground: #e9d5ff;
+  --destructive: #ef4444;
+  --destructive-foreground: #ffffff;
+  --muted: #1e293b;
+  --muted-foreground: #94a3b8;
+  --accent: #4c1d95;
+  --accent-foreground: #e9d5ff;
+  --popover: #1e293b;
+  --popover-foreground: #f3f4f6;
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer components {
+  .mood-button {
+    @apply px-6 py-3 rounded-xl border-2 border-purple-200 bg-white hover:bg-purple-50 transition-all duration-300 hover:shadow-lg hover:border-purple-300 focus:outline-none focus:ring-2 focus:ring-purple-500 focus:ring-offset-2;
+  }
+
+  .mood-button.active {
+    @apply bg-purple-100 border-purple-500 text-purple-700;
+  }
+
+  .card {
+    @apply rounded-xl border bg-white shadow-sm p-6;
+  }
+
+  .gradient-text {
+    @apply bg-gradient-to-r from-purple-600 to-pink-600 bg-clip-text text-transparent;
+  }
+}

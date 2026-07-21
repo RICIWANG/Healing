@@ -10,8 +10,55 @@
 
     <div id="toast"></div>
 
+    <!-- Debug Panel -->
+    <div id="debug-panel" style="position: fixed; bottom: 10px; left: 10px; background: rgba(0,0,0,0.8); color: #0f0; padding: 10px; font-size: 12px; max-width: 400px; max-height: 200px; overflow-y: auto; z-index: 9999; border-radius: 5px; display: none;">
+        <div style="display: flex; justify-content: space-between; margin-bottom: 5px;">
+            <strong>Debug Logs</strong>
+            <button onclick="document.getElementById('debug-panel').style.display='none'" style="background: #f00; color: white; border: none; padding: 2px 8px; cursor: pointer;">×</button>
+        </div>
+        <div id="debug-logs"></div>
+    </div>
+    <script>
+        // Simple logging to debug panel
+        const debugLogs = [];
+        const originalLog = console.log;
+        const originalWarn = console.warn;
+        const originalError = console.error;
+
+        function addDebugLog(type, args) {
+            const msg = args.join(' ');
+            debugLogs.push(`[${type}] ${msg}`);
+            const panel = document.getElementById('debug-logs');
+            if (panel) {
+                const div = document.createElement('div');
+                div.style.color = type === 'error' ? '#ff6666' : type === 'warn' ? '#ffcc00' : '#00ff00';
+                div.textContent = `[${type}] ${msg}`;
+                panel.appendChild(div);
+                panel.scrollTop = panel.scrollHeight;
+            }
+        }
+
+        console.log = function(...args) {
+            originalLog.apply(console, args);
+            addDebugLog('log', args);
+        };
+        console.warn = function(...args) {
+            originalWarn.apply(console, args);
+            addDebugLog('warn', args);
+        };
+        console.error = function(...args) {
+            originalError.apply(console, args);
+            addDebugLog('error', args);
+        };
+    </script>
+
+    <!-- Debug Toggle -->
+    <button onclick="document.getElementById('debug-panel').style.display='block'" style="position: fixed; bottom: 10px; left: 10px; background: #333; color: #fff; padding: 5px 10px; border-radius: 5px; z-index: 9998; border: 1px solid #666; font-size: 12px;">🐛 Debug</button>
+
     <div class="container">
         <button class="settings-trigger-btn" onclick="openSettingsModal()" title="设置 API Key">⚙️</button>
+        <button class="login-btn" id="login-btn" onclick="window.showAuthModal('login')">登录 / 注册</button>
+        <div id="user-info" style="position: absolute; top: 24px; left: 24px; font-size: 0.85rem; color: #999;"></div>
         <header>
             <h1>心屿·随机疗愈亭</h1>
             <p class="subtitle">这里没有评判，只有一杯茶和几句诗。</p>
@@ -22,6 +69,8 @@
             <button class="style-btn" id="style-oil" onclick="setVisualStyle('oil')">油画</button>
             <button class="style-btn" id="style-svg" onclick="setVisualStyle('svg')">简笔</button>
         </div>
+
+        <p class="mood-hint">此刻，你最真切的心境是——</p>
 
         <div class="mood-grid">
             <button class="mood-btn" onclick="selectMood('tired')">疲惫</button>
@@ -69,36 +118,21 @@
     <!-- 禅乐阁弹窗 -->
     <div class="modal" id="zen-modal" onclick="closeModal()">
         <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 480px; padding: 36px 36px 28px 36px; text-align: left;">
-            <h3 style="font-weight: 400; font-size: 1.3rem; letter-spacing: 2px; margin-bottom: 8px; text-align: center;">静心听雨 · 禅乐阁</h3>
+            <h3 style="font-weight: 400; font-size: 1.3rem; letter-spacing: 2px; margin-bottom: 8px; text-align: center;">静心听曲 · 古典阁</h3>
             <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 20px; text-align: center;">
-                佩戴耳机，闭上双眼，让思绪在古琴、钢琴与自然之声中慢慢沉淀。
+                佩戴耳机，闭上双眼，让思绪在经典乐曲中慢慢沉淀。
             </p>
             
             <div style="background: rgba(0,0,0,0.03); border-radius: 12px; padding: 16px; margin-bottom: 20px;">
                 <div style="font-size: 0.8rem; color: var(--text-sub); margin-bottom: 4px;">当前播放</div>
                 <div id="zen-current-track" style="font-size: 0.95rem; font-weight: 500; color: #333; letter-spacing: 0.5px;">未播放</div>
+                <div id="zen-composer" style="font-size: 0.8rem; color: #888; letter-spacing: 0.5px; margin-top: 4px;"></div>
             </div>
 
             <div class="settings-form">
                 <label class="settings-label" style="display: block; margin-bottom: 6px;">选择曲目</label>
-                <select id="select-zen-music" class="settings-input" onchange="changeZenMusic()" style="width: 100%; height: 38px; border-radius: 10px; padding: 0 10px; margin-bottom: 12px;">
-                    <option value="random">🔀 随机播放 (全沉浸曲库)</option>
-                    <optgroup label="🎵 古典与传统">
-                        <option value="0">古琴 · 醉渔唱晚</option>
-                        <option value="1">古琴 · 阳关三叠</option>
-                        <option value="2">萨蒂 · 吉诺佩蒂第 1 号 (极简钢琴)</option>
-                        <option value="3">德彪西 · 月光 (印象派钢琴)</option>
-                        <option value="4">贝多芬 · 月光第一乐章 (柔美钢琴)</option>
-                    </optgroup>
-                    <optgroup label="🍃 自然与冥想 (温柔舒缓)">
-                        <option value="5">自然 · 林间细雨</option>
-                        <option value="6">冥想 · 空灵颂钵</option>
-                        <option value="7">安抚 · 治愈系潮汐</option>
-                        <option value="8">舒缓 · 小溪流水</option>
-                        <option value="9">空灵 · 幽谷松涛</option>
-                        <option value="10">治愈 · 晨间清啼</option>
-                        <option value="11">柔美 · 树下轻雨</option>
-                    </optgroup>
+                <select id="select-zen-music" class="settings-input" onchange="changeZenMusic()" style="width: 100%; height: 38px; border-radius: 10px; padding: 0 10px; margin-bottom: 12px; max-height: 200px; overflow-y: auto;">
+                    <option value="random">🔀 随机播放 (35首经典乐曲)</option>
                 </select>
 
                 <div style="display: flex; align-items: center; justify-content: space-between; margin-top: 16px;">
@@ -109,7 +143,7 @@
             </div>
 
             <div style="display: flex; gap: 8px; justify-content: center; width: 100%; margin-top: 24px;">
-                <button class="modal-btn" id="btn-toggle-zen-play" onclick="toggleZenPlay()" style="padding: 10px 32px; background: #333; color: white;">开启静心</button>
+                <button class="modal-btn" id="btn-toggle-zen-play" onclick="toggleZenPlay()" style="padding: 10px 32px; background: #333; color: white;">开启音乐</button>
                 <button class="modal-btn btn-secondary" onclick="closeModal()" style="padding: 10px 24px;">退出</button>
             </div>
         </div>
@@ -146,6 +180,44 @@
                 <button class="modal-btn" onclick="saveSettings()" style="margin-top: 24px; padding: 10px 24px; font-size: 0.85rem; background: #333; color: white;">保存配置</button>
             </div>
             <div id="test-result" style="font-size: 0.8rem; margin-top: 12px; display: none; line-height: 1.4; border-radius: 8px; padding: 8px 12px;"></div>
+        </div>
+    </div>
+
+    <!-- 登录/注册弹窗 -->
+    <div class="modal" id="auth-modal" onclick="window.closeAuthModal()">
+        <div class="modal-content" onclick="event.stopPropagation()" style="max-width: 420px; padding: 40px 32px; text-align: left;">
+            <h3 style="font-weight: 400; font-size: 1.3rem; letter-spacing: 2px; margin-bottom: 8px; text-align: center;">心屿 · 账户</h3>
+            <p style="font-size: 0.85rem; color: var(--text-sub); line-height: 1.6; margin-bottom: 24px; text-align: center;">
+                注册后可使用 AI 生成和保存功能
+            </p>
+
+            <!-- 登录表单 -->
+            <form id="login-form" class="auth-form" onsubmit="handleLogin(event)">
+                <label class="settings-label">邮箱</label>
+                <input type="email" id="login-email" class="settings-input" placeholder="your@email.com" required>
+                <label class="settings-label" style="margin-top: 12px;">密码</label>
+                <input type="password" id="login-password" class="settings-input" placeholder="至少6位" required minlength="6">
+                <button type="submit" class="modal-btn" style="margin-top: 24px; width: 100%; padding: 12px;">登录</button>
+                <p style="text-align: center; margin-top: 16px; font-size: 0.85rem; color: #999;">
+                    还没有账号？<a href="#" onclick="event.preventDefault(); window.showAuthModal('register')" style="color: #333;">注册</a>
+                </p>
+            </form>
+
+            <!-- 注册表单 -->
+            <form id="register-form" class="auth-form" style="display: none;" onsubmit="handleRegister(event)">
+                <label class="settings-label">邮箱</label>
+                <input type="email" id="register-email" class="settings-input" placeholder="your@email.com" required>
+                <label class="settings-label" style="margin-top: 12px;">密码</label>
+                <input type="password" id="register-password" class="settings-input" placeholder="至少6位" required minlength="6">
+                <label class="settings-label" style="margin-top: 12px;">确认密码</label>
+                <input type="password" id="register-password-confirm" class="settings-input" placeholder="再次输入密码" required minlength="6">
+                <button type="submit" class="modal-btn" style="margin-top: 24px; width: 100%; padding: 12px;">注册</button>
+                <p style="text-align: center; margin-top: 16px; font-size: 0.85rem; color: #999;">
+                    已有账号？<a href="#" onclick="event.preventDefault(); window.showAuthModal('login')" style="color: #333;">登录</a>
+                </p>
+            </form>
+
+            <button class="modal-btn btn-secondary" onclick="window.closeAuthModal()" style="margin-top: 12px; width: 100%; padding: 12px;">关闭</button>
         </div>
     </div>
 

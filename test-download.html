@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>下载测试页面</title>
+    <style>
+        body { font-family: Arial, sans-serif; padding: 20px; }
+        button { padding: 10px 20px; margin: 10px; cursor: pointer; }
+        #status { margin: 20px 0; padding: 10px; background: #f0f0f0; border-radius: 5px; }
+    </style>
+</head>
+<body>
+    <h1>下载功能测试</h1>
+
+    <button onclick="testDownload1()">测试方法1 - 直接下载</button>
+    <button onclick="testDownload2()">测试方法2 - 新窗口</button>
+    <button onclick="testDownload3()">测试方法3 - 复制到剪贴板</button>
+
+    <div id="status"></div>
+
+    <script>
+        function log(msg) {
+            const status = document.getElementById('status');
+            status.innerHTML += msg + '<br>';
+            console.log(msg);
+        }
+
+        function testDownload1() {
+            log('测试方法1: 使用Blob和download属性');
+
+            const content = `测试下载文件内容
+测试中文内容 - Test Chinese Content
+时间: ${new Date().toLocaleString()}`;
+
+            try {
+                const blob = new Blob([content], { type: 'text/plain;charset=utf-8' });
+                const url = URL.createObjectURL(blob);
+
+                const link = document.createElement('a');
+                link.href = url;
+                link.download = `测试文件-${Date.now()}.txt`;
+
+                log('创建链接: ' + link.href);
+                log('文件名: ' + link.download);
+
+                document.body.appendChild(link);
+
+                setTimeout(() => {
+                    log('触发点击...');
+                    link.click();
+
+                    setTimeout(() => {
+                        document.body.removeChild(link);
+                        URL.revokeObjectURL(url);
+                        log('方法1执行完成');
+                    }, 200);
+                }, 100);
+
+            } catch (error) {
+                log('方法1失败: ' + error.message);
+            }
+        }
+
+        function testDownload2() {
+            log('测试方法2: 打开新窗口');
+
+            const content = `测试下载文件内容 - 新窗口版本
+测试中文内容 - Test Chinese Content
+时间: ${new Date().toLocaleString()}`;
+
+            try {
+                const dataUrl = 'data:text/plain;charset=utf-8,' + encodeURIComponent(content);
+                const newWindow = window.open(dataUrl, '_blank');
+
+                if (newWindow) {
+                    newWindow.focus();
+                    log('新窗口已打开');
+                } else {
+                    log('新窗口被阻止');
+                }
+            } catch (error) {
+                log('方法2失败: ' + error.message);
+            }
+        }
+
+        function testDownload3() {
+            log('测试方法3: 复制到剪贴板');
+
+            const content = `测试下载文件内容
+已复制到剪贴板
+时间: ${new Date().toLocaleString()}`;
+
+            if (navigator.clipboard) {
+                navigator.clipboard.writeText(content).then(() => {
+                    log('内容已复制到剪贴板');
+                }).catch(error => {
+                    log('复制失败: ' + error.message);
+                });
+            } else {
+                log('浏览器不支持剪贴板API');
+            }
+        }
+    </script>
+</body>
+</html>
